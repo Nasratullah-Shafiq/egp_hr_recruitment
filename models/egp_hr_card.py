@@ -200,6 +200,10 @@ class EmployeeCard(models.Model):
 
     def action_print_arcs_employee_card(self):
         self.ensure_one()
+        return self.env.ref(
+            'egp_hr_recruitment.action_arcs_employee_card'
+        ).report_action(self)
+
 
     def action_cancel_card(self):
         self.ensure_one()
