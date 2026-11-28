@@ -43,6 +43,7 @@
                             string="Print Employee Card"
                             class="btn-primary"
                             icon="fa-print"
+                            groups="egp_hr.group_supreme_court_employee_officers"
                             invisible="card_status == 'cancelled'"/>
 
                     <!-- Print ARCS Employee Card Button -->
@@ -117,7 +118,7 @@
                             <field name="grand_father_names"/>
                             <field name="job_id"/>
                             <field name="department_id"/>
-                            <field name="category"/>
+                            <field name="category" groups="egp_hr.group_supreme_court_employee_officers"/>
 
                         </group>
                         <group>
