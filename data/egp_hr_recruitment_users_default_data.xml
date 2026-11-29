@@ -29,7 +29,7 @@
         <!-- Default Supreme Court ID card officer user assigned to Supreme Court employee and ID card officer groups. -->
         <record id="egp_hr_recruitment_recruitment_default_user_supreme_court_idcard_manager" model="res.users">
             <field name="name"><![CDATA[مدیر ای ډي کارت محکمه]]></field>
-            <field name="login">supreme_court_id_card_officer@gmail.com</field>
+            <field name="login">court_id_card_officer@gmail.com</field>
             <field name="password">123</field>
             <field name="groups_id"
                    eval="[(4, ref('base.group_user')),
