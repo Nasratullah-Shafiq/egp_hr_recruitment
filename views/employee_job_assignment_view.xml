@@ -38,17 +38,30 @@
         <field name="arch" type="xml">
             <form string="Employee Job Information">
                 <header>
-                    <button
-                            name="action_send_to_employee"
+                    <!-- Approve -->
+                    <button name="action_send_to_employee"
                             string="Approve"
                             type="object"
                             class="btn-success"
-                            icon="fa-check"
-                    />
+                            invisible="status != 'in_progress'"
+                            icon="fa-check"/>
+
+                    <!-- Set to Draft -->
+                    <button name="action_set_to_draft"
+                            string="Set to Draft"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="status != 'approved'"
+                            icon="fa-undo"/>
+
+                    <field name="status"
+                           widget="statusbar"
+                           statusbar_visible="draft,in_progress,approved"/>
                 </header>
 
                 <sheet>
                     <!-- Employee -->
+
                     <group string="Employee Information">
 
                         <group>
