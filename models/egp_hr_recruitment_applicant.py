@@ -683,9 +683,9 @@ class HrApplicant(models.Model):
         # =====================================================
 
         employee_vals.update({
-            'temporary_province': self.current_province_id.id or False,
-            'temporary_district': self.current_district_id.id or False,
-            'temporary_village': self.current_village or False,
+            'current_province': self.current_province_id.id or False,
+            'current_district': self.current_district_id.id or False,
+            'crrent_village': self.current_village or False,
             'private_streets': self.current_streets or False,
             'home_number': self.current_home_number or False,
         })
