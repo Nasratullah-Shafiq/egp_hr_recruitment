@@ -3500,7 +3500,7 @@ msgstr "ولد"
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.judical_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.service_employee_card
 msgid "Father Name:"
-msgstr "ولد"
+msgstr "Father Name:"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_print_long_tree
@@ -4196,7 +4196,7 @@ msgstr "تاریخ صدور"
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.judical_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.service_employee_card
 msgid "Issue Date:"
-msgstr ":تاریخ صدور"
+msgstr "Issue Date:"
 
 #. module: egp_hr_recruitment
 #: model:ir.module.category,description:egp_hr_recruitment.egp_hr_recruitment_category
@@ -4506,7 +4506,7 @@ msgstr "قوانین"
 #: model_terms:ir.actions.act_window,help:hr_recruitment.action_hr_job
 #: model_terms:ir.actions.act_window,help:hr_recruitment.action_hr_job_config
 msgid "Let's create a job position."
-msgstr "بیایید یک موقعیت شغلی ایجاد کنیم."
+msgstr "بیایید یک بست ایجاد کنیم."
 
 #. module: hr_recruitment
 #. odoo-javascript
