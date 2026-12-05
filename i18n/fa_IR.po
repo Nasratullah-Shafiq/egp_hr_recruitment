@@ -1,14 +1,14 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* egp_hr_recruitment
 # 	* hr_recruitment
+# 	* egp_hr_recruitment
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-10 05:11+0000\n"
-"PO-Revision-Date: 2026-09-10 05:11+0000\n"
+"POT-Creation-Date: 2026-12-18 12:43+0000\n"
+"PO-Revision-Date: 2026-12-18 12:43+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -27,6 +27,7 @@ msgid ""
 "            <h2 style=\"color:#2E86C1;\">\n"
 "                ${object.company_id.name}\n"
 "            </h2>\n"
+"\n"
 "\n"
 "            <p>\n"
 "                ${object.company_id.street or ''} <br/>\n"
@@ -219,6 +220,7 @@ msgid ""
 "            <strong>Location:</strong> ${object.work_location_id.name}\n"
 "        </p>\n"
 "\n"
+"\n"
 "        <p>\n"
 "            Please be prepared for the test.\n"
 "        </p>\n"
@@ -300,11 +302,6 @@ msgstr "+۹۳(۰)۲۱۰۱۱۸۲"
 #, python-format
 msgid "1 Meeting"
 msgstr "جلسه 1"
-
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__total_years_experience__10
-msgid "10"
-msgstr ""
 
 #. module: hr_recruitment
 #. odoo-javascript
@@ -419,7 +416,9 @@ msgid ""
 "                            Work Experience"
 msgstr "تجربه کاری"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_empty
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_hired
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
 msgid "<i class=\"fa fa-building-o\" role=\"img\" aria-label=\"Company\" title=\"Company\"/>"
 msgstr ""
@@ -466,7 +465,9 @@ msgid ""
 "                                                    Thursday: 80:00 AM - 2:00 PM"
 msgstr ""
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_empty
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_hired
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
 msgid "<i class=\"fa fa-envelope-o\" role=\"img\" aria-label=\"Alias\" title=\"Alias\"/>"
 msgstr ""
@@ -541,13 +542,6 @@ msgid ""
 "<i class=\"fa fa-phone\"/>\n"
 "                            Contact Information"
 msgstr "معلومات تماس"
-
-#. module: egp_hr_recruitment
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.inherit_hr_job_kanban_view
-msgid ""
-"<i class=\"fa fa-user-check me-1 text-success\"/>\n"
-"                        <strong>Hired:</strong>"
-msgstr ""
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
@@ -684,7 +678,8 @@ msgstr "پروسه های درخواستی"
 msgid "<span class=\"mx-2\">to</span>"
 msgstr "<span class=\"mx-2\">به</span>"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_form
 msgid "<span class=\"o_stat_text\">Employee</span>"
 msgstr "<span class=\"o_stat_text\">کارمند</span>"
@@ -738,7 +733,9 @@ msgstr ""
 msgid "<span>Folded in Recruitment Pipe: </span>"
 msgstr "<span>پنهان شده در خط استخدام: </span>"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_empty
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_hired
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
 msgid "<span>New</span>"
 msgstr "<span>جدید</span>"
@@ -751,12 +748,16 @@ msgid ""
 "                                </span>"
 msgstr ""
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_empty
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_hired
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
 msgid "<span>Reporting</span>"
 msgstr "<span>گزارش</span>"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_empty
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_hired
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
 msgid "<span>View</span>"
 msgstr "<span>نمایش</span>"
@@ -907,6 +908,11 @@ msgid "<strong>Place of Graduation:</strong>"
 msgstr "مرجع تحصیلی"
 
 #. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.inherit_hr_job_kanban_view
+msgid "<strong>Position Occupied:</strong>"
+msgstr ""
+
+#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.report_hr_applicant_registration
 msgid "<strong>Previous &amp; Last Job</strong>"
 msgstr "وظیفه قبلی"
@@ -939,7 +945,7 @@ msgstr "نمبر تذکره"
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.report_custom_job_description_template_recruitment
 msgid "<strong>Total Employees</strong>"
-msgstr ""
+msgstr "<strong>مجموع کارمندان</strong>"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.report_hr_applicant_registration
@@ -1435,11 +1441,6 @@ msgid "About the Company"
 msgstr ""
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__total_years_experience__11
-msgid "Above than 10"
-msgstr "بیشتر از ده سال"
-
-#. module: egp_hr_recruitment
 #: model:applicant.skill,name:egp_hr_recruitment.skill_access
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.report_hr_applicant_registration
 msgid "Access"
@@ -1447,7 +1448,9 @@ msgstr ""
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__message_needaction
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__message_needaction
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__message_needaction
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__message_needaction
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__message_needaction
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__message_needaction
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__message_needaction
 msgid "Action Needed"
@@ -1461,12 +1464,21 @@ msgstr "اقدام مورد نیاز است"
 msgid "Active"
 msgstr "فعال"
 
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_search
+msgid "Active Cards"
+msgstr ""
+
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__activity_ids
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__activity_ids
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__activity_ids
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__activity_ids
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__activity_ids
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__activity_ids
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__activity_ids
 #: model:ir.ui.menu,name:hr_recruitment.menu_hr_recruitment_config_activities
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_empty
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_hired
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
 msgid "Activities"
 msgstr "فعالیت ها"
@@ -1476,15 +1488,19 @@ msgstr "فعالیت ها"
 msgid "Activities Overdue"
 msgstr "فعالیت‌های معوقه"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_job__activities_today
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_empty
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_hired
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
 msgid "Activities Today"
 msgstr "فعالیت‌های امروز"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__activity_exception_decoration
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__activity_exception_decoration
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__activity_exception_decoration
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__activity_exception_decoration
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__activity_exception_decoration
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__activity_exception_decoration
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__activity_exception_decoration
 msgid "Activity Exception Decoration"
@@ -1492,7 +1508,9 @@ msgstr "دکوراسیون استثنایی فعالیت"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__activity_state
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__activity_state
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__activity_state
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__activity_state
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__activity_state
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__activity_state
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__activity_state
 msgid "Activity State"
@@ -1500,7 +1518,9 @@ msgstr "وضعیت فعالیت"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__activity_type_icon
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__activity_type_icon
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__activity_type_icon
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__activity_type_icon
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__activity_type_icon
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__activity_type_icon
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__activity_type_icon
 msgid "Activity Type Icon"
@@ -1571,8 +1591,8 @@ msgstr "سن"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
-msgid "Age (years)"
-msgstr "عمر(سال)"
+msgid "Age (Years)"
+msgstr ""
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
@@ -1643,9 +1663,9 @@ msgid "Agent mail Id"
 msgstr "ایمیل"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__agriculture
-msgid "Agriculture"
-msgstr "زراعت"
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__arranger_id
+msgid "Agreed By"
+msgstr "توافق کننده"
 
 #. module: hr_recruitment
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_job__alias_id
@@ -1722,7 +1742,9 @@ msgid ""
 "Duplicate applications are not allowed."
 msgstr ""
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_empty
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_hired
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
 msgid "Analysis"
 msgstr "تحلیل"
@@ -1763,6 +1785,11 @@ msgstr "نام مکمل"
 #: model:mail.message.subtype,name:hr_recruitment.mt_job_applicant_hired
 msgid "Applicant Hired"
 msgstr "استخدام شده متقاضی"
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
+msgid "Applicant Position"
+msgstr ""
 
 #. module: hr_recruitment
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_job__applicant_properties_definition
@@ -1828,7 +1855,9 @@ msgstr ""
 "متقاضیان می‌توانند رزومه خود را به این آدرس ایمیل ارسال کنند،<br/>این به‌طور"
 " خودکار یک درخواست ایجاد خواهد کرد."
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_empty
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_hired
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
 msgid "Application"
 msgstr "برنامه"
@@ -1844,7 +1873,8 @@ msgstr "شمارش متقاضی"
 msgid "Application Status"
 msgstr "وضعیت درخواست"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_form
 msgid "Application Summary"
 msgstr "خلاصه درخواست کار"
@@ -1854,12 +1884,14 @@ msgstr "خلاصه درخواست کار"
 msgid "Application email"
 msgstr "ایمیل متقاضی"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.actions.act_window,name:hr_recruitment.action_hr_job_applications
 #: model:ir.actions.act_window,name:hr_recruitment.crm_case_categ0_act_job
 #: model:ir.model.fields,field_description:hr_recruitment.field_applicant_send_mail__applicant_ids
 #: model:ir.ui.menu,name:hr_recruitment.menu_crm_case_categ0_act_job
 #: model:ir.ui.menu,name:hr_recruitment.menu_hr_recruitment_config_applications
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_empty
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_hired
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_job_view_tree_inherit
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
 msgid "Applications"
@@ -1888,17 +1920,26 @@ msgid ""
 msgstr "ثبت نام کنید"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__approval_date
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__approval_date
 msgid "Approval Date"
 msgstr "تاریخ منظوری"
 
 #. module: egp_hr_recruitment
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_job_information_form
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_job_assignment_form
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_service_form
 msgid "Approve"
-msgstr ""
+msgstr "تایید کردن"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__approver
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__employee_job_assignment__status__approved
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__employee_service__status__approved
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_service_search
+msgid "Approved"
+msgstr "تایید شده"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__approver
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__approver
 msgid "Approver"
 msgstr "تایید کننده"
 
@@ -1907,19 +1948,17 @@ msgstr "تایید کننده"
 msgid "Arabic"
 msgstr "عربی"
 
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__architecture
-msgid "Architecture"
-msgstr "صنعت"
-
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_empty
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_hired
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_kanban_view_applicant
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
 msgid "Archive"
-msgstr "بایگانی"
+msgstr "آرشیف"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields.selection,name:hr_recruitment.selection__hr_applicant__application_status__archived
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_recruitment_committee_team_view_form
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_recruitment_committee_team_view_search
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_form
@@ -1927,6 +1966,11 @@ msgstr "بایگانی"
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_search_bis
 msgid "Archived"
 msgstr "بایگانی شده"
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_form
+msgid "Are you sure you want to cancel this employee card?"
+msgstr ""
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
@@ -1959,14 +2003,14 @@ msgid "Are you sure you want to move to the previous stage?"
 msgstr "آیا مطمئن هستید که می‌خواهید به مرحله قبلی بروید؟"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__arranger_id
-msgid "Arranger"
-msgstr "توافق کننده"
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_form
+msgid "Are you sure you want to reset this cancelled card to draft?"
+msgstr ""
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__arts
-msgid "Arts"
-msgstr "هنر ها"
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__arranger_id
+msgid "Arranger"
+msgstr "توافق کننده"
 
 #. module: hr_recruitment
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__date_open
@@ -1975,14 +2019,19 @@ msgstr "واگذار شده"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__message_attachment_count
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__message_attachment_count
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__message_attachment_count
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__message_attachment_count
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__message_attachment_count
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__message_attachment_count
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__message_attachment_count
 msgid "Attachment Count"
 msgstr "تعداد پیوست ها"
 
 #. modules: egp_hr_recruitment, hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__attachments
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__attachments
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__attachment_ids
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__education_attachment_ids
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__experience_attachment_ids
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__attachment_ids
 msgid "Attachments"
 msgstr "ضمیمه اسناد"
@@ -2012,6 +2061,11 @@ msgstr "بست های موجود"
 msgid "Available Vacancies"
 msgstr "بست های موجود"
 
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_employee_card
+msgid "BLOOD GROUP"
+msgstr ""
+
 #. module: hr_recruitment
 #: model:hr.recruitment.degree,name:hr_recruitment.degree_bachelor
 msgid "Bachelor Degree"
@@ -2033,9 +2087,9 @@ msgid "Barcode"
 msgstr ""
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__biology
-msgid "Biology"
-msgstr "بیولوژی"
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__education_batch_no
+msgid "Batch No"
+msgstr ""
 
 #. module: hr_recruitment
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__is_blacklisted
@@ -2058,7 +2112,7 @@ msgstr "تلفن لیست سیاه شده، تلفن است"
 #: code:addons/hr_recruitment/models/hr_recruitment_stage.py:0
 #: model:hr.recruitment.stage,legend_blocked:hr_recruitment.stage_job0
 #: model:hr.recruitment.stage,legend_blocked:hr_recruitment.stage_job1
-#: model:hr.recruitment.stage,legend_blocked:hr_recruitment.stage_job2
+#: model:hr.recruitment.stage,legend_blocked:hr_recruitment.stage_job3
 #: model:hr.recruitment.stage,legend_blocked:hr_recruitment.stage_job4
 #: model:hr.recruitment.stage,legend_blocked:hr_recruitment.stage_job5
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_search_bis
@@ -2075,11 +2129,6 @@ msgstr "محتوای بدنه همان الگو است"
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__message_bounce
 msgid "Bounce"
 msgstr "بازگردانده"
-
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__business_administration
-msgid "Business Administration"
-msgstr "اداره و تجارت"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.court_contact_us_page
@@ -2138,6 +2187,43 @@ msgstr "امکان ویرایش محتوا"
 msgid "Cancel"
 msgstr "لغو"
 
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_form
+msgid "Cancel Card"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_employee_card__card_status__cancelled
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_form
+msgid "Cancelled"
+msgstr "لغو شده"
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_search
+msgid "Cancelled Cards"
+msgstr "کارت لغو شده"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__card_count
+msgid "Card Count"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_form
+msgid "Card Information"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__card_no
+msgid "Card Number"
+msgstr "شماره کارت"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__card_status
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_search
+msgid "Card Status"
+msgstr "حالت کارت"
+
 #. module: hr_recruitment
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.crm_case_graph_view_job
 msgid "Cases By Stage and Estimates"
@@ -2148,11 +2234,6 @@ msgstr "موارد بر اساس مرحله و برآوردها"
 msgid "Category of applicant"
 msgstr "دسته‌بندی متقاضی"
 
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__chemistry
-msgid "Chemistry"
-msgstr "کیمیا"
-
 #. module: hr_recruitment
 #. odoo-javascript
 #: code:addons/hr_recruitment/static/src/js/tours/hr_recruitment.js:0
@@ -2160,6 +2241,12 @@ msgstr "کیمیا"
 #, python-format
 msgid "Choose an application email."
 msgstr "ایمیل درخواست کار را انتخاب کنید."
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__organization_type__civil
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__res_company__organization_type__civil
+msgid "Civil"
+msgstr "ملکی"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.court_contact_us_page
@@ -2304,11 +2391,6 @@ msgid "Competitive compensation and benefits"
 msgstr ""
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__computer_science
-msgid "Computer Science"
-msgstr "کمپیوتر ساینس"
-
-#. module: egp_hr_recruitment
 #: model:ir.model,name:egp_hr_recruitment.model_applicant_skill
 msgid "Computer Skill"
 msgstr "مهارت کمپوتری"
@@ -2323,8 +2405,10 @@ msgstr "مهارت کمپیوتری"
 msgid "Config Settings"
 msgstr "تنظیمات پیکربندی"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.ui.menu,name:hr_recruitment.menu_hr_recruitment_configuration
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_empty
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_hired
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
 msgid "Configuration"
 msgstr "پیکربندی"
@@ -2413,15 +2497,15 @@ msgstr "محتوا"
 msgid "Contents"
 msgstr "محتویات"
 
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__education_duration__continued
+msgid "Continued"
+msgstr "دوامدار"
+
 #. module: hr_recruitment
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_form
 msgid "Contract"
 msgstr "قرارداد"
-
-#. module: hr_recruitment
-#: model:hr.recruitment.stage,name:hr_recruitment.stage_job4
-msgid "Contract Proposal"
-msgstr "پیشنهاد قرارداد"
 
 #. module: hr_recruitment
 #: model:hr.recruitment.stage,name:hr_recruitment.stage_job5
@@ -2448,7 +2532,8 @@ msgid "Counter of the number of bounced emails for this contact"
 msgstr "شمارنده تعداد ایمیل‌های برگشتی(ردوبدل شده) برای این مخاطب‌"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__country_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__country_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__country_id
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__country_id
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
@@ -2461,7 +2546,10 @@ msgid "Country state"
 msgstr "استان کشور"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__court_level
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__court_level
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__court_level
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__court_level
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__court_level
 msgid "Court Level"
 msgstr "سطح محکمه"
 
@@ -2470,7 +2558,8 @@ msgstr "سطح محکمه"
 msgid "Create"
 msgstr "ایجاد"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_form
 msgid "Create Employee"
 msgstr "ایجاد کارمند"
@@ -2482,9 +2571,14 @@ msgid "Create a Job Position"
 msgstr "ایجاد یک موقعیت شغلی"
 
 #. module: egp_hr_recruitment
-#: model_terms:ir.actions.act_window,help:egp_hr_recruitment.action_employee_job_information
-msgid "Create a new Employee Job Information record."
-msgstr "معلومات وظیفه کارمند را ایجاد نمایید."
+#: model_terms:ir.actions.act_window,help:egp_hr_recruitment.action_employee_job_assignment
+msgid "Create a new Employee Job Assignment record."
+msgstr "اولین ریکارد تعینات کارمندان را ایجاد نمایید"
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.actions.act_window,help:egp_hr_recruitment.action_employee_service
+msgid "Create a new Employee Service record."
+msgstr "اولین ریکارد کارمندان خدمتی را ایجاد نمایید"
 
 #. module: hr_recruitment
 #. odoo-python
@@ -2503,6 +2597,11 @@ msgid "Create your first Job Position."
 msgstr "اولین موقعیت شغلی خود را ایجاد کنید."
 
 #. module: egp_hr_recruitment
+#: model_terms:ir.actions.act_window,help:egp_hr_recruitment.action_employee_card
+msgid "Create your first employee card"
+msgstr ""
+
+#. module: egp_hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__create_date
 msgid "Created Date"
 msgstr ""
@@ -2512,8 +2611,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_applicant_skill__create_uid
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_egp_recruitment_committee__create_uid
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_egp_recruitment_committee_team_language__create_uid
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__create_uid
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__create_uid
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__create_uid
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant_empty_report__create_uid
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__create_uid
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__create_uid
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact_reply_wizard__create_uid
 #: model:ir.model.fields,field_description:hr_recruitment.field_applicant_get_refuse_reason__create_uid
@@ -2532,8 +2633,10 @@ msgstr "ساخته شده توسط"
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_applicant_skill__create_date
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_egp_recruitment_committee__create_date
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_egp_recruitment_committee_team_language__create_date
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__create_date
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__create_date
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__create_date
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant_empty_report__create_date
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__create_date
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact_reply_wizard__create_date
 #: model:ir.model.fields,field_description:hr_recruitment.field_applicant_get_refuse_reason__create_date
 #: model:ir.model.fields,field_description:hr_recruitment.field_applicant_send_mail__create_date
@@ -2558,8 +2661,13 @@ msgstr "سال"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
-msgid "Current Address"
-msgstr "آدرس فعلی"
+msgid "Current Address Information"
+msgstr "معلومات آدرس فعلی"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__department_id
+msgid "Current Department"
+msgstr "دیپارتمنت فعلی"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
@@ -2567,6 +2675,12 @@ msgid "Current District"
 msgstr "ولسوالی"
 
 #. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
+msgid "Current Home Number"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__job_id
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__current_job
 msgid "Current Job"
 msgstr "وظیفه فعلی"
@@ -2577,14 +2691,19 @@ msgid "Current Leave"
 msgstr ""
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__current_village
-msgid "Current Village"
-msgstr "قریه"
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
+msgid "Current Province"
+msgstr ""
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
-msgid "Current address information"
-msgstr "معلومات آدرس فعلی"
+msgid "Current Street"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
+msgid "Current Village"
+msgstr ""
 
 #. module: egp_hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__is_currently_lecturer
@@ -2622,11 +2741,6 @@ msgid "Dari"
 msgstr "دری"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__dari_literature
-msgid "Dari Literature"
-msgstr "ادبیات دری"
-
-#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_website_contact_search
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_website_contact_tree
 msgid "Date"
@@ -2634,12 +2748,12 @@ msgstr "تاریخ"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
 msgid "Date of Birth"
 msgstr "تاریخ تولد"
 
 #. module: egp_hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__date_of_birth
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
 msgid "Date of birth"
 msgstr "تاریخ تولد"
 
@@ -2687,6 +2801,7 @@ msgstr ""
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.actions.act_window,name:hr_recruitment.hr_recruitment_degree_action
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__education_degree_id
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__type_id
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_print_long_tree
@@ -2718,11 +2833,17 @@ msgstr "حذف"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model,name:hr_recruitment.model_hr_department
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__department_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__department_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__employee_department_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__service_department_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__department
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__job_department_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__department_id
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__department_id
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.report_custom_job_description_template_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.un_allocated_seat_template
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_search
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_search
 msgid "Department"
 msgstr "دیپارتمنت"
@@ -2796,8 +2917,10 @@ msgstr "نمایش رزومه در فرم درخواست"
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_applicant_skill__display_name
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_egp_recruitment_committee__display_name
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_egp_recruitment_committee_team_language__display_name
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__display_name
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__display_name
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__display_name
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant_empty_report__display_name
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__display_name
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__display_name
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact_reply_wizard__display_name
 #: model:ir.model.fields,field_description:hr_recruitment.field_applicant_get_refuse_reason__display_name
@@ -2812,10 +2935,11 @@ msgid "Display Name"
 msgstr " نام"
 
 #. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__job_district
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__district_id
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__current_district_id
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__district_id
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
 msgid "District"
 msgstr "ولسوالی"
 
@@ -2864,10 +2988,34 @@ msgstr ""
 "فراموش نکنید که بخش را مشخص کنید اگر فرآیند استخدام شما بر اساس موقعیت شغلی "
 "متفاوت است."
 
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__employee_job_assignment__status__draft
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__employee_service__status__draft
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_employee_card__card_status__draft
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_form
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_service_search
+msgid "Draft"
+msgstr "پیش نویس"
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_search
+msgid "Draft Cards"
+msgstr ""
+
 #. module: hr_recruitment
 #: model:hr.applicant.refuse.reason,name:hr_recruitment.refuse_reason_6
 msgid "Duplicate"
 msgstr "تکثیر کردن"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__education_duration
+msgid "Duration"
+msgstr "جریان تحصیل"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__duration_days
+msgid "Duration (Days)"
+msgstr "مدت خدمت (روزها)"
 
 #. module: egp_hr_recruitment
 #: model:ir.actions.act_window,name:egp_hr_recruitment.egp_recruitment_action_agent_commission
@@ -2885,12 +3033,11 @@ msgid "EGP recruitment committee"
 msgstr ""
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__economics
-msgid "Economics"
-msgstr "اقتصاد"
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_employee_card
+msgid "EXPIRY DATE"
+msgstr ""
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__education
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
 msgid "Education"
 msgstr "تحصیلات"
@@ -2901,15 +3048,19 @@ msgid "Education Country"
 msgstr "کشور"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__education_reference
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
+msgid "Education Information"
+msgstr "معلومات تحصیلی"
+
+#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
 msgid "Education Reference"
 msgstr "مرجع تحصیلی"
 
 #. module: egp_hr_recruitment
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
-msgid "Education information"
-msgstr "معلومات تحصیلی"
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__education_type
+msgid "Education Type"
+msgstr "نوع تحصیل"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.report_hr_applicant_registration
@@ -3006,9 +3157,14 @@ msgstr "الگوی ایمیل باید انتخاب شود تا یک ایمیل 
 #: code:addons/hr_recruitment/models/hr_applicant.py:0
 #: code:addons/hr_recruitment/models/hr_applicant.py:0
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__employee_id
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__employee_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__employee_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__employee_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__employee_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_job__employee_id
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__emp_id
 #: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__agent_view__agent_type__employee
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_search
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_service_search
 #, python-format
 msgid "Employee"
 msgstr "کارمند"
@@ -3019,18 +3175,56 @@ msgid "Employee Active"
 msgstr "فعالیت کارمند"
 
 #. module: egp_hr_recruitment
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_job_information_form
-msgid "Employee Information"
-msgstr "معلومات کارمندان"
+#: model:ir.actions.report,name:egp_hr_recruitment.action_arcs_employee_card
+#: model:ir.model,name:egp_hr_recruitment.model_hr_employee_card
+#: model:ir.ui.menu,name:egp_hr_recruitment.menu_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_form
+msgid "Employee Card"
+msgstr "کارت هویت"
 
 #. module: egp_hr_recruitment
-#: model:ir.actions.act_window,name:egp_hr_recruitment.action_employee_job_information
-#: model:ir.model,name:egp_hr_recruitment.model_employee_job_information
-#: model:ir.ui.menu,name:egp_hr_recruitment.menu_employee_job_information
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_job_information_form
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_job_information_tree
-msgid "Employee Job Information"
-msgstr "معلومات وظیفه"
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_graph
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_pivot
+msgid "Employee Card Analysis"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.actions.act_window,name:egp_hr_recruitment.action_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_tree
+msgid "Employee Cards"
+msgstr "کارت هویت"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__category
+msgid "Employee Category"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__experience_id
+msgid "Employee Experience"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.administrative_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.judical_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.service_employee_card
+msgid "Employee ID Barcode"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_form
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_job_assignment_form
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_service_form
+msgid "Employee Information"
+msgstr "معلومات کارمند"
+
+#. module: egp_hr_recruitment
+#: model:ir.actions.act_window,name:egp_hr_recruitment.action_employee_job_assignment
+#: model:ir.model,name:egp_hr_recruitment.model_employee_job_assignment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_job_assignment_form
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_job_assignment_tree
+msgid "Employee Job Assignment"
+msgstr "تعینات کارمندان"
 
 #. module: hr_recruitment
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__employee_name
@@ -3038,17 +3232,39 @@ msgid "Employee Name"
 msgstr "نام کارمند"
 
 #. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__employee_photo
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.administrative_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_temporary_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.judical_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.military_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.service_employee_card
 msgid "Employee Photo"
 msgstr "عکس کارمند"
 
+#. module: egp_hr_recruitment
+#: model:ir.actions.act_window,name:egp_hr_recruitment.action_employee_service
+#: model:ir.model,name:egp_hr_recruitment.model_employee_service
+#: model:ir.ui.menu,name:egp_hr_recruitment.menu_employee_service
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_service_form
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_service_tree
+msgid "Employee Service"
+msgstr "تعینات خدمتی"
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_service_form
+msgid "Employee Service Information"
+msgstr "معلومات کارمندان خدمتی"
+
 #. module: hr_recruitment
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.applicant_hired_template
 msgid "Employee created:"
 msgstr "کارمند ایجاد شد:"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,help:egp_hr_recruitment.field_hr_job__employee_id
+msgid "Employee currently assigned to this job position."
+msgstr ""
 
 #. module: hr_recruitment
 #: model:ir.model.fields,help:hr_recruitment.field_hr_applicant__emp_id
@@ -3070,20 +3286,30 @@ msgstr "کارمندان"
 msgid "Employment Information"
 msgstr "معلومات کاری"
 
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__experience_type
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__experience_type
+msgid "Employment Type"
+msgstr "نوع وظیفه"
+
 #. module: hr_recruitment
 #: model:ir.ui.menu,name:hr_recruitment.menu_hr_recruitment_contract_type
 msgid "Employment Types"
 msgstr "انواع استخدام"
 
 #. module: egp_hr_recruitment
+#: model:ir.actions.act_window,name:egp_hr_recruitment.action_hr_job_empty
+#: model:ir.ui.menu,name:egp_hr_recruitment.menu_hr_job_position_empty
+msgid "Empty Job Positions"
+msgstr "بست های خالی"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__end_date
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__education_end_date
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__job_end_date
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
 msgid "End Date"
 msgstr "تاریخ ختم"
-
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__engineering
-msgid "Engineering"
-msgstr "انجنیری"
 
 #. module: egp_hr_recruitment
 #: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__native_language__en_us
@@ -3091,14 +3317,29 @@ msgid "English"
 msgstr "انگلیسی"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__environmental_science
-msgid "Environmental Science"
-msgstr "محیط زیست"
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__english_father_name
+msgid "English Father Name"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__english_job_position
+msgid "English Job Position"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__english_name
+msgid "English Name"
+msgstr ""
 
 #. module: hr_recruitment
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__priority
 msgid "Evaluation"
 msgstr "ارزیابی"
+
+#. module: hr_recruitment
+#: model:hr.recruitment.stage,name:hr_recruitment.stage_job3
+msgid "Exam"
+msgstr "مصاحبه دوم"
 
 #. module: egp_hr_recruitment
 #: model:applicant.skill,name:egp_hr_recruitment.skill_excel
@@ -3112,13 +3353,16 @@ msgid "Excellent"
 msgstr "عالی"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__execution_type
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_job_information_search
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__execution_type
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__execution_type
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__execution_type
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_job_assignment_search
 msgid "Execution Type"
 msgstr "نوع اجرات"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.administrative_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_temporary_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.judical_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.service_employee_card
 msgid "Exp Date:"
@@ -3141,9 +3385,13 @@ msgstr "معاش متوقعه اضافی"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
 msgid "Experience"
 msgstr "تجربه کاری"
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
+msgid "Experience Information"
+msgstr "معلومات تجارب کاری"
 
 #. module: egp_hr_recruitment
 #: model:res.groups,name:egp_hr_recruitment.group_recruitment_expert
@@ -3152,12 +3400,34 @@ msgstr "کارشناس استخدام"
 
 #. module: egp_hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee__expire_date
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__expire_date
 msgid "Expire Date"
 msgstr "تاریخ انقضا"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.custom_employee_badge
 msgid "Expire Date:"
+msgstr "تاریخ انقضا"
+
+#. module: egp_hr_recruitment
+#: model:ir.actions.server,name:egp_hr_recruitment.ir_cron_expire_employee_cards_ir_actions_server
+msgid "Expire Employee Cards"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_employee_card__card_status__expired
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_form
+msgid "Expired"
+msgstr "منقضی شده"
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_search
+msgid "Expired Cards"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_employee_card
+msgid "Expiry Date"
 msgstr "تاریخ انقضا"
 
 #. module: hr_recruitment
@@ -3193,25 +3463,32 @@ msgid "F/Name:"
 msgstr ""
 
 #. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_employee_card
+msgid "FULL NAME"
+msgstr ""
+
+#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.custom_job_right_side_bar
 msgid "Facebook"
 msgstr "فیسبوک"
 
 #. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__education_faculty_id
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_print_long_tree
 msgid "Faculty"
 msgstr "فاکولته"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__applicant_faculty_name
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
 msgid "Faculty Name"
 msgstr "رشته تحصیلی"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__father_names
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__father_names
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__father_name
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__father_name
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee__father_name
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__father_names
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
 msgid "Father Name"
@@ -3219,10 +3496,11 @@ msgstr "ولد"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.administrative_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_temporary_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.judical_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.service_employee_card
 msgid "Father Name:"
-msgstr ""
+msgstr "ولد"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_print_long_tree
@@ -3255,16 +3533,6 @@ msgid "File"
 msgstr "پرونده"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__fine_arts
-msgid "Fine Arts"
-msgstr "هنرهای زیبا"
-
-#. module: hr_recruitment
-#: model:hr.recruitment.stage,name:hr_recruitment.stage_job2
-msgid "First Interview"
-msgstr "اولین مصاحبه"
-
-#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
 msgid "First Name"
 msgstr "نام"
@@ -3281,7 +3549,9 @@ msgstr "ما را دنبال کنید"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__message_follower_ids
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__message_follower_ids
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__message_follower_ids
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__message_follower_ids
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__message_follower_ids
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__message_follower_ids
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__message_follower_ids
 msgid "Followers"
@@ -3289,7 +3559,9 @@ msgstr "دنبال کنندگان"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__message_partner_ids
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__message_partner_ids
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__message_partner_ids
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__message_partner_ids
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__message_partner_ids
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__message_partner_ids
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__message_partner_ids
 msgid "Followers (Partners)"
@@ -3297,11 +3569,19 @@ msgstr "پیروان (شرکاء)"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,help:egp_hr_recruitment.field_agent_view__activity_type_icon
-#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_information__activity_type_icon
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_assignment__activity_type_icon
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_service__activity_type_icon
+#: model:ir.model.fields,help:egp_hr_recruitment.field_hr_employee_card__activity_type_icon
 #: model:ir.model.fields,help:egp_hr_recruitment.field_website_contact__activity_type_icon
 #: model:ir.model.fields,help:hr_recruitment.field_hr_applicant__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr "آیکون فونت عالی به عبارتی fa-tasks"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__employee_service__experience_type__formal
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__experience_type__formal
+msgid "Formal"
+msgstr ""
 
 #. module: egp_hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__name
@@ -3334,11 +3614,6 @@ msgstr "جنسیت"
 msgid "Generate Email"
 msgstr "تولید ایمیل"
 
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__geography
-msgid "Geography"
-msgstr "جغرافیه"
-
 #. module: hr_recruitment
 #: model:ir.model,name:hr_recruitment.model_applicant_get_refuse_reason
 msgid "Get Refuse Reason"
@@ -3360,9 +3635,10 @@ msgid "Good"
 msgstr "حوب"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__grade_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__grade_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__grade_id
 msgid "Grade"
-msgstr "رتبه / درجه"
+msgstr "درجه / بست"
 
 #. module: hr_recruitment
 #: model:hr.recruitment.degree,name:hr_recruitment.degree_graduate
@@ -3370,18 +3646,14 @@ msgid "Graduate"
 msgstr "فارغ التحصیل"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__graduation_year
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
-msgid "Graduation Year"
-msgstr "سال فراغت"
-
-#. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__grand_father_names
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__grand_father_names
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__grand_father_name
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__grand_father_name
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__grand_father_names
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
 msgid "Grand Father Name"
-msgstr "نام پدر کلان"
+msgstr "ولدیت"
 
 #. module: hr_recruitment
 #: model:ir.model.fields.selection,name:hr_recruitment.selection__hr_applicant__kanban_state__done
@@ -3410,6 +3682,8 @@ msgstr "گروه نمایش رزومه متقاضی"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_recruitment_view_agent_search
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_search
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_service_search
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_website_contact_search
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_search
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_search_bis
@@ -3447,11 +3721,6 @@ msgid "Group positions by number of hired employees"
 msgstr ""
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__hr
-msgid "HR"
-msgstr "منابع بشری"
-
-#. module: egp_hr_recruitment
 #: model:ir.model,name:egp_hr_recruitment.model_hr_applicant_empty_report
 msgid "HR job Report"
 msgstr ""
@@ -3468,7 +3737,9 @@ msgstr ""
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__has_message
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__has_message
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__has_message
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__has_message
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__has_message
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__has_message
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__has_message
 msgid "Has Message"
@@ -3508,6 +3779,12 @@ msgstr ""
 msgid "Hired Employee Names"
 msgstr "نام کارمند استخدام شده"
 
+#. module: egp_hr_recruitment
+#: model:ir.actions.act_window,name:egp_hr_recruitment.action_hr_job_hired
+#: model:ir.ui.menu,name:egp_hr_recruitment.menu_hr_job_position_hired
+msgid "Hired Job Positions"
+msgstr "بست های استخدام شده"
+
 #. module: hr_recruitment
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_recruitment_stage__hired_stage
 msgid "Hired Stage"
@@ -3527,6 +3804,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.footer_custom_mcit
 msgid "Home"
 msgstr "خانه"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__current_home_number
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__permanent_home_number
+msgid "Home No"
+msgstr "نمبر خانه"
 
 #. module: hr_recruitment
 #: model:ir.model,name:hr_recruitment.model_hr_employee
@@ -3569,8 +3852,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_applicant_skill__id
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_egp_recruitment_committee__id
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_egp_recruitment_committee_team_language__id
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__id
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant_empty_report__id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__id
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__id
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact_reply_wizard__id
 #: model:ir.model.fields,field_description:hr_recruitment.field_applicant_get_refuse_reason__id
@@ -3585,9 +3870,9 @@ msgid "ID"
 msgstr "شناسه"
 
 #. module: egp_hr_recruitment
-#: model:res.groups,name:egp_hr_recruitment.group_recruitment_id_card_manager
-msgid "ID Card Manager"
-msgstr "کارمند کارت هویت"
+#: model:res.groups,name:egp_hr_recruitment.group_id_card_officer
+msgid "ID Card Officer"
+msgstr ""
 
 #. module: hr_recruitment
 #: model:ir.model.fields,help:hr_recruitment.field_hr_job__alias_parent_thread_id
@@ -3620,7 +3905,9 @@ msgstr "آی تی"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__activity_exception_icon
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__activity_exception_icon
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__activity_exception_icon
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__activity_exception_icon
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__activity_exception_icon
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__activity_exception_icon
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__activity_exception_icon
 msgid "Icon"
@@ -3628,15 +3915,24 @@ msgstr "شمایل"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,help:egp_hr_recruitment.field_agent_view__activity_exception_icon
-#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_information__activity_exception_icon
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_assignment__activity_exception_icon
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_service__activity_exception_icon
+#: model:ir.model.fields,help:egp_hr_recruitment.field_hr_employee_card__activity_exception_icon
 #: model:ir.model.fields,help:egp_hr_recruitment.field_website_contact__activity_exception_icon
 #: model:ir.model.fields,help:hr_recruitment.field_hr_applicant__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "آیکون برای نشان دادن یک فعالیت استثنا."
 
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__identification_no
+msgid "Identification No"
+msgstr "نمبر تذکره"
+
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,help:egp_hr_recruitment.field_agent_view__message_needaction
-#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_information__message_needaction
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_assignment__message_needaction
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_service__message_needaction
+#: model:ir.model.fields,help:egp_hr_recruitment.field_hr_employee_card__message_needaction
 #: model:ir.model.fields,help:egp_hr_recruitment.field_website_contact__message_needaction
 #: model:ir.model.fields,help:hr_recruitment.field_hr_applicant__message_needaction
 msgid "If checked, new messages require your attention."
@@ -3646,8 +3942,12 @@ msgstr ""
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,help:egp_hr_recruitment.field_agent_view__message_has_error
 #: model:ir.model.fields,help:egp_hr_recruitment.field_agent_view__message_has_sms_error
-#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_information__message_has_error
-#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_information__message_has_sms_error
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_assignment__message_has_error
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_assignment__message_has_sms_error
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_service__message_has_error
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_service__message_has_sms_error
+#: model:ir.model.fields,help:egp_hr_recruitment.field_hr_employee_card__message_has_error
+#: model:ir.model.fields,help:egp_hr_recruitment.field_hr_employee_card__message_has_sms_error
 #: model:ir.model.fields,help:egp_hr_recruitment.field_website_contact__message_has_error
 #: model:ir.model.fields,help:egp_hr_recruitment.field_website_contact__message_has_sms_error
 #: model:ir.model.fields,help:hr_recruitment.field_hr_applicant__message_has_error
@@ -3723,17 +4023,25 @@ msgstr ""
 #: code:addons/hr_recruitment/models/hr_recruitment_stage.py:0
 #: model:hr.recruitment.stage,legend_normal:hr_recruitment.stage_job0
 #: model:hr.recruitment.stage,legend_normal:hr_recruitment.stage_job1
-#: model:hr.recruitment.stage,legend_normal:hr_recruitment.stage_job2
+#: model:hr.recruitment.stage,legend_normal:hr_recruitment.stage_job3
 #: model:hr.recruitment.stage,legend_normal:hr_recruitment.stage_job4
 #: model:hr.recruitment.stage,legend_normal:hr_recruitment.stage_job5
 #: model:ir.actions.act_window,name:egp_hr_recruitment.action_website_contact_in_progress
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__employee_job_assignment__status__in_progress
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__employee_service__status__in_progress
 #: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__website_contact__status__in_progress
 #: model:ir.ui.menu,name:egp_hr_recruitment.menu_website_contact_in_progress_items
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_service_search
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_website_contact_search
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_search_bis
 #, python-format
 msgid "In Progress"
 msgstr "در جریان"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__education_in_service
+msgid "In-Service"
+msgstr "در جریان خدمت"
 
 #. module: hr_recruitment
 #: model:ir.model.fields,help:hr_recruitment.field_hr_applicant__mobile_blacklisted
@@ -3758,23 +4066,14 @@ msgstr ""
 "داد که کدام شماره در لیست سیاه قرار می گیرد."
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__information_system
-msgid "Information System"
-msgstr "سیستم های معلوماتی"
-
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__information_technology
-msgid "Information Technology"
-msgstr "تکنالوژی معلوماتی"
-
-#. module: hr_recruitment
-#: model:hr.recruitment.stage,name:hr_recruitment.stage_job1
-msgid "Initial Qualification"
-msgstr "ارزیابی اولیه"
-
-#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.custom_job_right_side_bar
 msgid "Instagram"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__organization_type__international_organization
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__res_company__organization_type__international_organization
+msgid "International Organization"
 msgstr ""
 
 #. module: egp_hr_recruitment
@@ -3783,10 +4082,16 @@ msgid "Internet"
 msgstr ""
 
 #. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__education_duration__interval_type
+msgid "Interval Type"
+msgstr "وقفه یی"
+
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model:hr.recruitment.stage,name:hr_recruitment.stage_job4
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_applicant_search_inherit_stage
 msgid "Interview"
-msgstr ""
+msgstr "مصاحبه"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_hired
@@ -3831,7 +4136,7 @@ msgstr "ایمیل نادرست"
 #. module: egp_hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__is_document_approved
 msgid "Is Document Approved?"
-msgstr "آیا مدرک تحصیلی تایید گردیده است؟؟"
+msgstr "آیا مدرک تحصیلی تایید گردیده است؟"
 
 #. module: hr_recruitment
 #: model:ir.model.fields,field_description:hr_recruitment.field_applicant_send_mail__is_mail_template_editor
@@ -3845,7 +4150,9 @@ msgstr "آیا مورد علاقه است"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__message_is_follower
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__message_is_follower
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__message_is_follower
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__message_is_follower
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__message_is_follower
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__message_is_follower
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__message_is_follower
 msgid "Is Follower"
@@ -3855,6 +4162,11 @@ msgstr "آیا دنبال می کند"
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_recruitment_stage__is_warning_visible
 msgid "Is Warning Visible"
 msgstr "آیا هشدار قابل مشاهده است"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__education_type__islamic_education
+msgid "Islamic Education"
+msgstr "تحصیلات دینی"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.custom_employee_badge
@@ -3872,17 +4184,14 @@ msgid "Islamic Emirates of Afghanistan"
 msgstr "امارت اسلامی افغانستان"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__islamic_studies
-msgid "Islamic Studies"
-msgstr "علوم اسلامی"
-
-#. module: egp_hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee__issue_date
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__issue_date
 msgid "Issue Date"
 msgstr "تاریخ صدور"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.administrative_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_temporary_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.custom_employee_badge
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.judical_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.service_employee_card
@@ -3898,7 +4207,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/hr_recruitment/models/hr_job.py:0
 #: code:addons/hr_recruitment/models/hr_job.py:0
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__job_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__job_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__service_job_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__job_position
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_recruitment_source__job_id
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_form
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_search_bis
@@ -3917,6 +4228,12 @@ msgstr "وظیفه"
 msgid "Job Applications"
 msgstr "متقاضیان کار"
 
+#. module: egp_hr_recruitment
+#: model:ir.ui.menu,name:egp_hr_recruitment.menu_employee_job_assignment
+#: model:ir.ui.menu,name:egp_hr_recruitment.menu_employee_job_assignment_sub
+msgid "Job Assignment"
+msgstr "تعینات"
+
 #. module: hr_recruitment
 #: model:utm.campaign,title:hr_recruitment.utm_campaign_job
 msgid "Job Campaign"
@@ -3932,20 +4249,23 @@ msgstr "کود بست"
 msgid "Job Description"
 msgstr "شرح وظیفه"
 
-#. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__job_district
-msgid "Job District"
-msgstr "ولسوالی"
-
 #. module: hr_recruitment
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_job__address_id
 msgid "Job Location"
 msgstr "محل وظیفه"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model,name:hr_recruitment.model_hr_job
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__employee_job_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__job_id
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_search
 msgid "Job Position"
 msgstr "عنوان وظیفه"
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
+msgid "Job Position Applied for Information"
+msgstr "معلومات وظیفه درخواست شده"
 
 #. module: hr_recruitment
 #: model:mail.message.subtype,name:hr_recruitment.mt_department_new
@@ -3981,6 +4301,14 @@ msgid "Job Specific"
 msgstr "وظیفه خاص"
 
 #. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__job_status
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__job_status
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_search
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_service_search
+msgid "Job Status"
+msgstr "حالت وظیفه"
+
+#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.report_custom_job_description_template_recruitment
 msgid "Job Summary for Civil Employees"
 msgstr "لایحه یی وظایف برای بست های ملکی"
@@ -3999,11 +4327,6 @@ msgstr "فرم استخدام - مشاغل"
 #: model:ir.actions.act_window,name:hr_recruitment.action_hr_job_sources
 msgid "Jobs Sources"
 msgstr "منابع شغلی"
-
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__journalism
-msgid "Journalism"
-msgstr "ژورنالیزم"
 
 #. module: egp_hr_recruitment
 #: model:ir.actions.report,name:egp_hr_recruitment.action_judical_employee_card
@@ -4082,8 +4405,10 @@ msgstr "آخرین بروزرسانی مرحله"
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_applicant_skill__write_uid
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_egp_recruitment_committee__write_uid
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_egp_recruitment_committee_team_language__write_uid
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__write_uid
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__write_uid
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__write_uid
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant_empty_report__write_uid
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__write_uid
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__write_uid
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact_reply_wizard__write_uid
 #: model:ir.model.fields,field_description:hr_recruitment.field_applicant_get_refuse_reason__write_uid
@@ -4102,8 +4427,10 @@ msgstr "آخرین آپدیت شده توسط"
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_applicant_skill__write_date
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_egp_recruitment_committee__write_date
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_egp_recruitment_committee_team_language__write_date
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__write_date
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__write_date
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__write_date
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant_empty_report__write_date
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__write_date
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__write_date
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact_reply_wizard__write_date
 #: model:ir.model.fields,field_description:hr_recruitment.field_applicant_get_refuse_reason__write_date
@@ -4122,16 +4449,13 @@ msgstr "آخرین آپدیت شده در"
 msgid "Last/Current Job"
 msgstr "آخرین/وظیفه فعلی"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_empty
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_hired
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_search_bis
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
 msgid "Late Activities"
 msgstr "فعالیتهای اخیر"
-
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__law
-msgid "Law"
-msgstr "حقوق"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.report_hr_applicant_registration
@@ -4176,7 +4500,9 @@ msgstr ""
 msgid "Legal"
 msgstr "قوانین"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.actions.act_window,help:egp_hr_recruitment.action_hr_job_empty
+#: model_terms:ir.actions.act_window,help:egp_hr_recruitment.action_hr_job_hired
 #: model_terms:ir.actions.act_window,help:hr_recruitment.action_hr_job
 #: model_terms:ir.actions.act_window,help:hr_recruitment.action_hr_job_config
 msgid "Let's create a job position."
@@ -4211,6 +4537,16 @@ msgstr "بیایید نگاهی به نحوه <b>بهبود</b> <b>فرایند 
 #, python-format
 msgid "Let's have a look at the applications pipeline."
 msgstr "بیایید نگاهی به کانال ارتباطی درخواست های کار بیندازیم."
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__letter_date
+msgid "Letter Date"
+msgstr "تاریخ مکتوب"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__letter_number
+msgid "Letter Number"
+msgstr "نمبر مکتوب"
 
 #. module: hr_recruitment
 #. odoo-javascript
@@ -4259,6 +4595,11 @@ msgstr "مکان"
 msgid "Log in chatter"
 msgstr ""
 
+#. module: hr_recruitment
+#: model:hr.recruitment.stage,name:hr_recruitment.stage_job0
+msgid "Long List"
+msgstr "جدید"
+
 #. module: egp_hr_recruitment
 #: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__website_contact__priority__0
 msgid "Low"
@@ -4276,10 +4617,22 @@ msgid "Main Attachment"
 msgstr "پیوست اصلی"
 
 #. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__education_major_id
+msgid "Major"
+msgstr "رشته تحصیلی"
+
+#. module: egp_hr_recruitment
 #: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__gender__male
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.report_hr_applicant_registration
 msgid "Male"
 msgstr "مرد"
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.actions.act_window,help:egp_hr_recruitment.action_employee_card
+msgid ""
+"Manage employee cards, employee information,\n"
+"                issue dates, expiry dates, and card statuses."
+msgstr ""
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_website_contact_form
@@ -4305,16 +4658,6 @@ msgstr ""
 #: model:hr.recruitment.degree,name:hr_recruitment.degree_licenced
 msgid "Master Degree"
 msgstr "مدرک کارشناسی ارشد"
-
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__mathematics
-msgid "Mathematics"
-msgstr "ریاضیات"
-
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__medicine
-msgid "Medicine"
-msgstr "طب"
 
 #. module: hr_recruitment
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__medium_id
@@ -4371,7 +4714,9 @@ msgstr ""
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__message_has_error
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__message_has_error
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__message_has_error
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__message_has_error
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__message_has_error
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__message_has_error
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__message_has_error
 msgid "Message Delivery error"
@@ -4384,7 +4729,9 @@ msgstr ""
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__message_ids
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__message_ids
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__message_ids
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__message_ids
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__message_ids
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__message_ids
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__message_ids
 msgid "Messages"
@@ -4394,6 +4741,17 @@ msgstr "پیام ها"
 #: model:ir.actions.report,name:egp_hr_recruitment.action_military_employee_card
 msgid "Milirtary Employee Card"
 msgstr "کارت نظامی کارمند"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__organization_type__military
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__res_company__organization_type__military
+msgid "Military"
+msgstr "نظامی"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__education_type__military_education
+msgid "Military Education"
+msgstr "تحصیلات نظامی"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.military_employee_card
@@ -4406,16 +4764,6 @@ msgid "Military Employee Card Back"
 msgstr ""
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__military_science
-msgid "Military Science"
-msgstr "علوم نظامی"
-
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__mining_and_geology
-msgid "Mining and Geology"
-msgstr "جیولوجی معدن"
-
-#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_print_long_tree
 msgid "Ministry:"
 msgstr "وزارت"
@@ -4426,11 +4774,17 @@ msgid "Mobile"
 msgstr "موبایل"
 
 #. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__education_type__modern_education
+msgid "Modern Education"
+msgstr "تحصیلات عصری"
+
+#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_website_contact_search
 msgid "Month"
 msgstr "ماه"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_form
 msgid "Motivations..."
 msgstr "متن اصلی: انگیزه‌ها..."
@@ -4442,7 +4796,9 @@ msgstr "محمد(ص)"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__my_activity_date_deadline
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__my_activity_date_deadline
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__my_activity_date_deadline
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__my_activity_date_deadline
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__my_activity_date_deadline
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__my_activity_date_deadline
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__my_activity_date_deadline
 msgid "My Activity Deadline"
@@ -4463,6 +4819,12 @@ msgstr "علایق من"
 msgid "My Job Positions"
 msgstr "موقعیت‌های وظیفه من"
 
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__organization_type__ngo
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__res_company__organization_type__ngo
+msgid "NGO"
+msgstr ""
+
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_recruitment_source__name
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_form
@@ -4476,6 +4838,7 @@ msgstr "نام"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.administrative_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_temporary_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.judical_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.military_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.service_employee_card
@@ -4497,7 +4860,6 @@ msgstr "زبان مادری"
 #. modules: egp_hr_recruitment, hr_recruitment
 #. odoo-python
 #: code:addons/egp_hr_recruitment/models/egp_hr_committee_agent.py:0
-#: model:hr.recruitment.stage,name:hr_recruitment.stage_job0
 #: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__website_contact__status__new
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_website_contact_search
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_search
@@ -4528,8 +4890,10 @@ msgstr "متقاضیان جدید"
 msgid "New Application"
 msgstr "متقاضی جدید"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.actions.act_window,name:hr_recruitment.hr_applicant_action_from_department
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_empty
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_hired
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
 msgid "New Applications"
 msgstr "متقاضیان جدید"
@@ -4562,7 +4926,9 @@ msgstr "فعایتهای بعدی"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__activity_calendar_event_id
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__activity_calendar_event_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__activity_calendar_event_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__activity_calendar_event_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__activity_calendar_event_id
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__activity_calendar_event_id
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
@@ -4570,7 +4936,9 @@ msgstr "رویداد تقویم فعالیت بعدی"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__activity_date_deadline
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__activity_date_deadline
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__activity_date_deadline
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__activity_date_deadline
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__activity_date_deadline
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__activity_date_deadline
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__activity_date_deadline
 msgid "Next Activity Deadline"
@@ -4578,7 +4946,9 @@ msgstr "موعد فعالیت بعدی"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__activity_summary
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__activity_summary
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__activity_summary
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__activity_summary
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__activity_summary
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__activity_summary
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__activity_summary
 msgid "Next Activity Summary"
@@ -4586,7 +4956,9 @@ msgstr "خلاصه فعالیت بعدی"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__activity_type_id
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__activity_type_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__activity_type_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__activity_type_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__activity_type_id
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__activity_type_id
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__activity_type_id
 msgid "Next Activity Type"
@@ -4606,9 +4978,10 @@ msgid "Next →"
 msgstr "بعدی"
 
 #. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__education_in_service__no
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.report_hr_applicant_registration
 msgid "No"
-msgstr ""
+msgstr "نخیر"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_website_contact_search
@@ -4759,7 +5132,9 @@ msgstr "شماره"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__message_needaction_counter
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__message_needaction_counter
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__message_needaction_counter
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__message_needaction_counter
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__message_needaction_counter
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__message_needaction_counter
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__message_needaction_counter
 msgid "Number of Actions"
@@ -4789,7 +5164,9 @@ msgstr "تعداد روز تا بسته شدن"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__message_has_error_counter
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__message_has_error_counter
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__message_has_error_counter
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__message_has_error_counter
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__message_has_error_counter
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__message_has_error_counter
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__message_has_error_counter
 msgid "Number of errors"
@@ -4797,7 +5174,9 @@ msgstr "تعداد خطاها"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,help:egp_hr_recruitment.field_agent_view__message_needaction_counter
-#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_information__message_needaction_counter
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_assignment__message_needaction_counter
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_service__message_needaction_counter
+#: model:ir.model.fields,help:egp_hr_recruitment.field_hr_employee_card__message_needaction_counter
 #: model:ir.model.fields,help:egp_hr_recruitment.field_website_contact__message_needaction_counter
 #: model:ir.model.fields,help:hr_recruitment.field_hr_applicant__message_needaction_counter
 msgid "Number of messages requiring action"
@@ -4805,16 +5184,13 @@ msgstr "تعداد پیام هایی که نیاز به اقدام دارند"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,help:egp_hr_recruitment.field_agent_view__message_has_error_counter
-#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_information__message_has_error_counter
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_assignment__message_has_error_counter
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_service__message_has_error_counter
+#: model:ir.model.fields,help:egp_hr_recruitment.field_hr_employee_card__message_has_error_counter
 #: model:ir.model.fields,help:egp_hr_recruitment.field_website_contact__message_has_error_counter
 #: model:ir.model.fields,help:hr_recruitment.field_hr_applicant__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "تعداد پیامهای با خطای تحویل"
-
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__nursing
-msgid "Nursing"
-msgstr "نرسنگ"
 
 #. module: hr_recruitment
 #: model_terms:ir.actions.act_window,help:hr_recruitment.action_hr_job_applications
@@ -4828,6 +5204,7 @@ msgstr ""
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.administrative_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_temporary_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.judical_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.service_employee_card
 msgid "Office:"
@@ -4871,6 +5248,27 @@ msgid "Online Posting"
 msgstr "انتشار آنلاین"
 
 #. module: egp_hr_recruitment
+#. odoo-python
+#: code:addons/egp_hr_recruitment/models/egp_hr_card.py:0
+#, python-format
+msgid "Only cancelled employee cards can be reset to draft."
+msgstr ""
+
+#. module: egp_hr_recruitment
+#. odoo-python
+#: code:addons/egp_hr_recruitment/models/egp_hr_card.py:0
+#, python-format
+msgid "Only printed cards can be expired."
+msgstr ""
+
+#. module: egp_hr_recruitment
+#. odoo-python
+#: code:addons/egp_hr_recruitment/models/egp_hr_card.py:0
+#, python-format
+msgid "Only printed employee cards can be cancelled."
+msgstr ""
+
+#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_applicant_search_inherit_stage
 msgid "Open Stage"
 msgstr ""
@@ -4907,7 +5305,19 @@ msgid "Or talk about this applicant privately with your colleagues."
 msgstr "یا در مورد این متقاضی به طور خصوصی با همکاران خود صحبت کنید."
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__organizer
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__organization_id
+msgid "Organization"
+msgstr "اداره"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__organization_type
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_res_company__organization_type
+msgid "Organization Type"
+msgstr "نوع اداره"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__organizer
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__organizer
 msgid "Organizer"
 msgstr "ترتیب کننده"
 
@@ -4915,6 +5325,11 @@ msgstr "ترتیب کننده"
 #: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__native_language__other
 msgid "Other"
 msgstr "دیگر"
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
+msgid "Other Applications"
+msgstr ""
 
 #. module: egp_hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__other_language
@@ -4932,14 +5347,21 @@ msgid "P-IT"
 msgstr ""
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__p2_approval_date
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__p2_approval_date
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__p2_approval_date
 msgid "P2 Approval Date"
-msgstr "منظوری فورم P2"
+msgstr "تاریخ منظوری P2"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__p2_form_no
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
+msgid "P2 Form Information"
+msgstr "معلومات فورمه P2"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__p2_form_no
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__p2_form_no
 msgid "P2 Form No"
-msgstr "نمبر فورم P2"
+msgstr "شماره فوم P2"
 
 #. module: hr_recruitment
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_job__alias_parent_model_id
@@ -4973,11 +5395,6 @@ msgid "Pashto"
 msgstr "پشتو"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__pashto_literature
-msgid "Pashto Literature"
-msgstr "ادبیات پشتو"
-
-#. module: egp_hr_recruitment
 #: model:ir.actions.act_window,name:egp_hr_recruitment.action_website_contact_pending
 #: model:ir.ui.menu,name:egp_hr_recruitment.menu_website_contact_pending_items
 msgid "Pending Replies"
@@ -4994,13 +5411,28 @@ msgstr ""
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
-msgid "Permanent Address"
-msgstr "آدرس دایمی"
+msgid "Permanent Address Information"
+msgstr "معلومات آدرس دایمی"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
-msgid "Permanent address information"
-msgstr "معلومات آدرس دایمی"
+msgid "Permanent District"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
+msgid "Permanent Home Number"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
+msgid "Permanent Street"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
+msgid "Permanent Village"
+msgstr ""
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.report_hr_applicant_registration
@@ -5015,9 +5447,9 @@ msgid "Personal Info"
 msgstr "معلومات شخصی"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__pharmacy
-msgid "Pharmacy"
-msgstr "فارمسی"
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
+msgid "Personal Information"
+msgstr "معلومات شخصی"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__partner_phone
@@ -5060,11 +5492,6 @@ msgid "Phone/Mobile"
 msgstr "تلفن/موبایل"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__physics
-msgid "Physics"
-msgstr "فزیک"
-
-#. module: egp_hr_recruitment
 #. odoo-javascript
 #: code:addons/egp_hr_recruitment/static/src/js/hr_recruitment_extend.js:0
 #, python-format
@@ -5095,6 +5522,20 @@ msgid "Please provide an applicant name."
 msgstr "لطفاً نام متقاضی را وارد کنید."
 
 #. module: egp_hr_recruitment
+#. odoo-python
+#: code:addons/egp_hr_recruitment/models/egp_hr_card.py:0
+#, python-format
+msgid "Please select a valid employee category before printing."
+msgstr ""
+
+#. module: egp_hr_recruitment
+#. odoo-python
+#: code:addons/egp_hr_recruitment/models/egp_hr_card.py:0
+#, python-format
+msgid "Please select an employee category before printing."
+msgstr ""
+
+#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
 msgid "Please wait while we process your information"
 msgstr ""
@@ -5113,12 +5554,8 @@ msgstr ""
 "- دنبال کنندگان: فقط دنبال کنندگان سند مرتبط یا اعضای کانال های زیر\n"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__political_science
-msgid "Political Science"
-msgstr "علوم سیاسی"
-
-#. module: egp_hr_recruitment
 #: model:ir.actions.report,name:egp_hr_recruitment.action_report_job_summary
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_hired
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_print_long_tree
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_written_test
@@ -5133,6 +5570,11 @@ msgid "Position Name"
 msgstr "نام بست"
 
 #. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_job__is_occupied
+msgid "Position Occupied"
+msgstr ""
+
+#. module: egp_hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__position_rank_id
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.un_allocated_seat_template
 msgid "Position Rank"
@@ -5140,6 +5582,7 @@ msgstr "درجه بست"
 
 #. module: egp_hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__agent_position_title
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__position_title
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_hired
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_written_test
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_recruitment_agent_view_form
@@ -5148,7 +5591,13 @@ msgid "Position Title"
 msgstr "عنوان بست"
 
 #. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__position_type
+msgid "Position Type"
+msgstr "نوعیت بست"
+
+#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.administrative_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_temporary_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.judical_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.military_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.service_employee_card
@@ -5189,13 +5638,24 @@ msgstr "وظیفه قبلی"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
-msgid "Previous Job & Lecturer information"
+msgid "Previous Job and Lecturer Information"
 msgstr "وظیفه قبلی و معلومات درسی"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_applicant_empty_report_form
 msgid "Print"
-msgstr ""
+msgstr "چاپ"
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_form
+msgid "Print Employee Card"
+msgstr "چاپ کارت هویت"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_employee_card__card_status__printed
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_form
+msgid "Printed"
+msgstr "چاپ شده"
 
 #. module: egp_hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__priority
@@ -5230,28 +5690,16 @@ msgid "Proposed Salary Extra"
 msgstr "معاش پیشنهادی اضافی"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__province_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__province_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__province_id
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__current_province_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__education_province_id
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__province_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__province_id
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_service_search
 msgid "Province"
 msgstr "ولایت"
-
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__psychology
-msgid "Psychology"
-msgstr "روانشناسی"
-
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__public_administration
-msgid "Public Administration"
-msgstr "اداره عامه"
-
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__public_health
-msgid "Public Health"
-msgstr "صحت عامه"
 
 #. module: hr_recruitment
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.res_config_settings_view_form
@@ -5274,7 +5722,7 @@ msgstr "رتبه"
 #: code:addons/hr_recruitment/models/hr_recruitment_stage.py:0
 #: model:hr.recruitment.stage,legend_done:hr_recruitment.stage_job0
 #: model:hr.recruitment.stage,legend_done:hr_recruitment.stage_job1
-#: model:hr.recruitment.stage,legend_done:hr_recruitment.stage_job2
+#: model:hr.recruitment.stage,legend_done:hr_recruitment.stage_job3
 #: model:hr.recruitment.stage,legend_done:hr_recruitment.stage_job4
 #: model:hr.recruitment.stage,legend_done:hr_recruitment.stage_job5
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_search_bis
@@ -5282,7 +5730,9 @@ msgstr "رتبه"
 msgid "Ready for Next Stage"
 msgstr "آماده برای مرحله بعد"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.actions.act_window,help:egp_hr_recruitment.action_hr_job_empty
+#: model_terms:ir.actions.act_window,help:egp_hr_recruitment.action_hr_job_hired
 #: model_terms:ir.actions.act_window,help:hr_recruitment.action_hr_job
 #: model_terms:ir.actions.act_window,help:hr_recruitment.action_hr_job_config
 msgid "Ready to recruit more efficiently?"
@@ -5333,6 +5783,16 @@ msgstr "آنالیز استخدام"
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee__recruitment_date
 msgid "Recruitment Date"
 msgstr "تاریخ استخدام"
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
+msgid "Recruitment Form"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
+msgid "Recruitment Information"
+msgstr "معلومات استخدام"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_print_long_tree
@@ -5394,8 +5854,9 @@ msgstr "قرمز"
 msgid "Red Kanban Label"
 msgstr "برچسب کانبان قرمز"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.actions.server,name:hr_recruitment.ir_actions_server_refuse_applicant
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.applicant_get_refuse_reason_view_form
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_form
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_kanban_view_applicant
@@ -5428,8 +5889,9 @@ msgstr "دلیل رد درخواست‌دهنده"
 msgid "Refuse Reasons"
 msgstr "دلایل رد شدن"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields.selection,name:hr_recruitment.selection__hr_applicant__application_status__refused
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_form
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_search
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_search_bis
@@ -5450,6 +5912,11 @@ msgstr "رد شده توسط متقاضی: شغل را دوست ندارد"
 #: model:hr.applicant.refuse.reason,name:hr_recruitment.refuse_reason_8
 msgid "Refused by Applicant: salary"
 msgstr "رد شده توسط متقاضی: حقوق"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__notes
+msgid "Remarks"
+msgstr "ملاحظات"
 
 #. module: hr_recruitment
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_job_survey
@@ -5515,7 +5982,7 @@ msgstr ""
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.report_custom_job_description_template_recruitment
 msgid "Report to"
-msgstr ""
+msgstr "گزاش ده به"
 
 #. module: hr_recruitment
 #: model:ir.ui.menu,name:hr_recruitment.report_hr_recruitment
@@ -5545,6 +6012,11 @@ msgid "Reserve"
 msgstr "رزرو"
 
 #. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_form
+msgid "Reset to Draft"
+msgstr "به حالت پیش نویس برگردد"
+
+#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.report_hr_applicant_registration
 msgid "Residence Address"
 msgstr "آدرس"
@@ -5557,13 +6029,16 @@ msgstr "پاسخگو"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__activity_user_id
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__activity_user_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__activity_user_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__activity_user_id
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__activity_user_id
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__activity_user_id
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__activity_user_id
 msgid "Responsible User"
 msgstr "کاربر مسئول"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_form
 msgid "Restore"
 msgstr "بازگردانی"
@@ -5603,6 +6078,7 @@ msgstr "در حال اجرای متقاضیان"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.administrative_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_temporary_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.judical_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.service_employee_card
 msgid "S.Phone:"
@@ -5610,7 +6086,9 @@ msgstr ""
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__message_has_sms_error
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__message_has_sms_error
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__message_has_sms_error
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__message_has_sms_error
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__message_has_sms_error
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__message_has_sms_error
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__message_has_sms_error
 msgid "SMS Delivery error"
@@ -5680,9 +6158,19 @@ msgid "Search Contacts"
 msgstr ""
 
 #. module: egp_hr_recruitment
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_job_information_search
-msgid "Search Employee Job Information"
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_search
+msgid "Search Employee Cards"
 msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_job_assignment_search
+msgid "Search Employee Job Assignments"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_service_search
+msgid "Search Employee Services"
+msgstr "جستجو کارمندان خدمتی"
 
 #. module: hr_recruitment
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_recruitment_source_view_search
@@ -5692,6 +6180,11 @@ msgstr "منبع جستجو"
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.custom_job_index
 msgid "See more"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_card_form
+msgid "Select Employee"
 msgstr ""
 
 #. module: hr_recruitment
@@ -5803,12 +6296,33 @@ msgstr "دنباله"
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__sequence_number1
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_job__sequence_number
 msgid "Sequence Number"
+msgstr "شماره مسلسل"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__employee_service__experience_type__service
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__experience_type__service
+msgid "Service"
+msgstr "خدمتی"
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_service_search
+msgid "Service Department"
 msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__duration_human_readable
+msgid "Service Duration"
+msgstr "مدت خدمت"
 
 #. module: egp_hr_recruitment
 #: model:ir.actions.report,name:egp_hr_recruitment.action_service_employee_card
 msgid "Service Employee Card"
 msgstr "کارت هویت خدماتی"
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_service_search
+msgid "Service Job"
+msgstr ""
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.footer_custom_mcit
@@ -5830,6 +6344,12 @@ msgstr ""
 "این الگو را به یک مرحله جذب نیرو تنظیم کنید تا هنگامی که درخواست‌ها به آن "
 "مرحله می‌رسند، ارسال شود."
 
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_job_assignment_form
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_service_form
+msgid "Set to Draft"
+msgstr "باز گرداندن به پیش نویس"
+
 #. module: hr_recruitment
 #: model:ir.actions.act_window,name:hr_recruitment.action_hr_recruitment_configuration
 #: model:ir.ui.menu,name:hr_recruitment.menu_hr_recruitment_global_settings
@@ -5841,12 +6361,8 @@ msgstr "تنظیمات"
 msgid "Shaghni"
 msgstr "شغنی"
 
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__sharia
-msgid "Sharia"
-msgstr "شرعیات"
-
-#. module: egp_hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model:hr.recruitment.stage,name:hr_recruitment.stage_job1
 #: model:ir.actions.report,name:egp_hr_recruitment.action_hr_applicant_short_tree
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
 msgid "Short List"
@@ -5876,14 +6392,9 @@ msgid "Skills &amp; Docs"
 msgstr "مهارت و اسناد"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__social_sciences
-msgid "Social Sciences"
-msgstr "علوم اجتماعی"
-
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__software_engineering
-msgid "Software Engineering"
-msgstr "انجینری نرم افزار"
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__education_society_id
+msgid "Society"
+msgstr "جامعه"
 
 #. module: hr_recruitment
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__source_id
@@ -5977,6 +6488,9 @@ msgid "Stages of Applicant"
 msgstr ""
 
 #. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__start_date
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__education_start_date
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__job_start_date
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
 msgid "Start Date"
 msgstr "تاریخ شروع"
@@ -5987,8 +6501,12 @@ msgid "State Code"
 msgstr "کد استان"
 
 #. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__status
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__status
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__status_id
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__status
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.report_custom_job_description_template_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_employee_service_search
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_website_contact_form
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_website_contact_search
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_website_contact_tree
@@ -5997,7 +6515,9 @@ msgstr "حالت"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,help:egp_hr_recruitment.field_agent_view__activity_state
-#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_information__activity_state
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_assignment__activity_state
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_service__activity_state
+#: model:ir.model.fields,help:egp_hr_recruitment.field_hr_employee_card__activity_state
 #: model:ir.model.fields,help:egp_hr_recruitment.field_website_contact__activity_state
 #: model:ir.model.fields,help:hr_recruitment.field_hr_applicant__activity_state
 msgid ""
@@ -6010,6 +6530,17 @@ msgstr ""
 "سررسید: تاریخ سررسید گذشته است\n"
 "امروز: تاریخ فعالیت امروز است\n"
 "برنامه ریزی شده: فعالیت های آینده."
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__step_id
+msgid "Step"
+msgstr "قدم"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__current_streets
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__permanent_streets
+msgid "Street"
+msgstr "کوچه"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__subject
@@ -6077,12 +6608,8 @@ msgstr "برچسب‌ها"
 #. module: egp_hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__tazkira_number
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
-msgid "Tazkira Number"
-msgstr "نمبر تذکره"
-
-#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
-msgid "Tazkira number"
+msgid "Tazkira Number"
 msgstr "نمبر تذکره"
 
 #. module: egp_hr_recruitment
@@ -6102,13 +6629,13 @@ msgid "Team Name"
 msgstr ""
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__telecommunication
-msgid "Telecommunication"
-msgstr "مخابرات"
-
-#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_company_form_inherit_about
 msgid "Tell your company's story, mission, and values..."
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.actions.report,name:egp_hr_recruitment.action_arcs_temporary_employee_card
+msgid "Temporary Employee Card"
 msgstr ""
 
 #. module: egp_hr_recruitment
@@ -6230,6 +6757,11 @@ msgid "The state code."
 msgstr "کد وضعیت."
 
 #. module: egp_hr_recruitment
+#: model:res.groups,comment:egp_hr_recruitment.group_id_card_officer
+msgid "The user will be able to manage and approve employee ID cards."
+msgstr ""
+
+#. module: egp_hr_recruitment
 #: model_terms:ir.actions.act_window,help:egp_hr_recruitment.egp_recruitment_action_agent_language
 msgid "There is no Language!!!"
 msgstr ""
@@ -6248,6 +6780,21 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.custom_job_right_side_bar
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.footer_custom_mcit
 msgid "This company has not yet added a description."
+msgstr ""
+
+#. module: egp_hr_recruitment
+#. odoo-python
+#: code:addons/egp_hr_recruitment/models/egp_hr_card.py:0
+#: code:addons/egp_hr_recruitment/models/egp_hr_card.py:0
+#, python-format
+msgid "This employee card cannot be printed."
+msgstr ""
+
+#. module: egp_hr_recruitment
+#. odoo-python
+#: code:addons/egp_hr_recruitment/models/egp_hr_card.py:0
+#, python-format
+msgid "This employee card has not reached its expiration date."
 msgstr ""
 
 #. module: hr_recruitment
@@ -6306,7 +6853,9 @@ msgstr "نکته: اجازه دهید داوطلبان از طریق ایمیل 
 msgid "To"
 msgstr ""
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_empty
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_hired
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
 msgid "To Recruit"
 msgstr "استخدام کردن"
@@ -6355,23 +6904,20 @@ msgstr "نمرات مجموعی"
 msgid "Total Seats"
 msgstr ""
 
-#. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__total_years_experience
-msgid "Total Years of Experience"
-msgstr "تجربه کاری"
-
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_empty
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_hired
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
 msgid "Trackers"
 msgstr "ردیاب‌ها"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__transfer_date
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__transfer_date
 msgid "Transfer Date"
 msgstr "تاریخ تبدیلی"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__transfer_reason
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__transfer_reason
 msgid "Transfer Reason"
 msgstr "علت تبدیلی"
 
@@ -6388,11 +6934,6 @@ msgid ""
 msgstr ""
 "تلاش کنید برخی رکوردها اضافه کنید، یا مطمئن شوید که هیچ فیلتر فعالی در نوار "
 "جستجو وجود ندارد."
-
-#. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__turkish_literature
-msgid "Turkish Literature"
-msgstr "ادبیات ترکی"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.custom_job_right_side_bar
@@ -6413,7 +6954,9 @@ msgstr "نوع درخواستی"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,help:egp_hr_recruitment.field_agent_view__activity_exception_decoration
-#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_information__activity_exception_decoration
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_assignment__activity_exception_decoration
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_service__activity_exception_decoration
+#: model:ir.model.fields,help:egp_hr_recruitment.field_hr_employee_card__activity_exception_decoration
 #: model:ir.model.fields,help:egp_hr_recruitment.field_website_contact__activity_exception_decoration
 #: model:ir.model.fields,help:hr_recruitment.field_hr_applicant__activity_exception_decoration
 msgid "Type of the exception activity on record."
@@ -6460,7 +7003,9 @@ msgstr ""
 msgid "Unallocated Seats"
 msgstr "بست های خالی"
 
-#. module: hr_recruitment
+#. modules: egp_hr_recruitment, hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_empty
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.view_hr_job_kanban_hired
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
 msgid "Unarchive"
 msgstr "برگشت از بایگانی"
@@ -6470,6 +7015,17 @@ msgstr "برگشت از بایگانی"
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_search_bis
 msgid "Unassigned"
 msgstr "محول نشده"
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__organization_type__united_nations
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__res_company__organization_type__united_nations
+msgid "United Nations"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__education_university_id
+msgid "University"
+msgstr "پوهنتون"
 
 #. module: hr_recruitment
 #: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_search_bis
@@ -6533,19 +7089,10 @@ msgid "Very Good"
 msgstr "بسیار خوب"
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__applicant_faculty_name__veterinary
-msgid "Veterinary Science"
-msgstr "علوم حیوانی"
-
-#. module: egp_hr_recruitment
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__current_village
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_applicant__village
 msgid "Village"
 msgstr "قریه"
-
-#. module: egp_hr_recruitment
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_applicant_form_inherited
-msgid "Village / Nahia"
-msgstr "قریه/ناحیه"
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
@@ -6592,7 +7139,9 @@ msgstr "مخاطبین وب سایت"
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_agent_view__website_message_ids
-#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_information__website_message_ids
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_job_assignment__website_message_ids
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_employee_service__website_message_ids
+#: model:ir.model.fields,field_description:egp_hr_recruitment.field_hr_employee_card__website_message_ids
 #: model:ir.model.fields,field_description:egp_hr_recruitment.field_website_contact__website_message_ids
 #: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__website_message_ids
 msgid "Website Messages"
@@ -6605,7 +7154,9 @@ msgstr ""
 
 #. modules: egp_hr_recruitment, hr_recruitment
 #: model:ir.model.fields,help:egp_hr_recruitment.field_agent_view__website_message_ids
-#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_information__website_message_ids
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_job_assignment__website_message_ids
+#: model:ir.model.fields,help:egp_hr_recruitment.field_employee_service__website_message_ids
+#: model:ir.model.fields,help:egp_hr_recruitment.field_hr_employee_card__website_message_ids
 #: model:ir.model.fields,help:egp_hr_recruitment.field_website_contact__website_message_ids
 #: model:ir.model.fields,help:hr_recruitment.field_hr_applicant__website_message_ids
 msgid "Website communication history"
@@ -6712,16 +7263,12 @@ msgid "Written Test Marks"
 msgstr "نتیجه امتحان کمپیوتری"
 
 #. module: egp_hr_recruitment
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.apply_job_inherit
-msgid "YYYY"
-msgstr ""
-
-#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.report_hr_applicant_registration
 msgid "Years"
 msgstr ""
 
 #. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__education_in_service__yes
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.report_hr_applicant_registration
 msgid "Yes"
 msgstr "بلی"
@@ -6765,6 +7312,15 @@ msgid ""
 msgstr ""
 "شما نمی‌توانید این منابع UTM را حذف کنید زیرا آن‌ها به منابع استخدامی زیر در استخدام مرتبط هستند:\n"
 "%(recruitment_sources)s"
+
+#. module: egp_hr_recruitment
+#. odoo-python
+#: code:addons/egp_hr_recruitment/models/egp_hr_card.py:0
+#, python-format
+msgid ""
+"You cannot print this employee card because the employee job status is not "
+"\"Active\"."
+msgstr ""
 
 #. module: hr_recruitment
 #. odoo-python
@@ -6858,11 +7414,6 @@ msgid "long List"
 msgstr ""
 
 #. module: egp_hr_recruitment
-#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_applicant__total_years_experience__12
-msgid "none experience"
-msgstr "تجربه کاری ندارد"
-
-#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_hired
 msgid "of the applicants"
 msgstr "کاندیدان"
@@ -6882,11 +7433,41 @@ msgstr ""
 "                                <br/>"
 
 #. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__employee_service__court_level__ابتداییه
+msgid "ابتداییه"
+msgstr ""
+
+#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_print_long_tree
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.egp_hr_recruitment_written_test
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.short_tree
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.un_allocated_seat_template
 msgid "امارت اسلامی افغانستان"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_employee_card__execution_type__conversion
+msgid "تبدیل"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_employee_card__execution_type__renewal
+msgid "تمدید"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__employee_service__court_level__تمیز_زون_قندهار
+msgid "تمیز زون قندهار"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__employee_service__court_level__تمیز_مرکزی
+msgid "تمیز مرکزی"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_employee_card__execution_type__new
+msgid "جدید"
 msgstr ""
 
 #. module: egp_hr_recruitment
@@ -6908,6 +7489,7 @@ msgstr ""
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.administrative_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_temporary_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.judical_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.military_employee_card
@@ -6924,16 +7506,32 @@ msgid ""
 msgstr "وزارت مخابرات وتکنالوجی معلوماتی"
 
 #. module: egp_hr_recruitment
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.administrative_employee_card
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.employee_card
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.judical_employee_card
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.military_employee_card
-#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.service_employee_card
-msgid "د پای ته رسیدو نیټه:"
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_employee_card
+msgid "د وینې ګروپ / ګروپ خون"
 msgstr ""
 
 #. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.administrative_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_temporary_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.judical_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.military_employee_card
+msgid "د پای ته رسیدو نیټه:"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.service_employee_card
+msgid "د پای نیټه:"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_employee_card
+msgid "د پای نېټه / تاریخ انقضاء"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.administrative_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_temporary_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.judical_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.military_employee_card
@@ -6942,7 +7540,23 @@ msgid "د پلار نوم:"
 msgstr ""
 
 #. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_employee_card
+msgid "د کارت ګڼه / شمیره:"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_employee_card
+msgid "ددې کارت درلودونکی د افغاني سرې میاشتې رسمي کارکوونکی دی؛"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_employee_card
+msgid "دنده / وظیفه:"
+msgstr ""
+
+#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.administrative_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_temporary_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.judical_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.military_employee_card
@@ -6958,7 +7572,39 @@ msgid ""
 msgstr ""
 
 #. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_employee_card
+msgid "ریاست:"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_employee_card
+msgid "له اړوندو ادارو هیله کیږي؛ چې د اړتیا پر مهال ورسره مرسته وکړي."
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__hr_employee_card__execution_type__duplicate
+msgid "مثنی"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__employee_service__court_level__مرافعه
+msgid "مرافعه"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__employee_service__court_level__مرکز
+msgid "مرکز"
+msgstr ""
+
+#. module: egp_hr_recruitment
+#: model:ir.model.fields.selection,name:egp_hr_recruitment.selection__employee_service__court_level__نظامی
+msgid "نظامی"
+msgstr ""
+
+#. module: egp_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.administrative_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_employee_card
+#: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.arcs_temporary_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.judical_employee_card
 #: model_terms:ir.ui.view,arch_db:egp_hr_recruitment.military_employee_card
