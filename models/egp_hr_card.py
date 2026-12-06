@@ -1,5 +1,6 @@
 from odoo import _, models, fields, api
 from odoo.exceptions import UserError
+from odoo.exceptions import ValidationError
 
 class EmployeeCard(models.Model):
     _name = 'hr.employee.card'
@@ -18,9 +19,26 @@ class EmployeeCard(models.Model):
         required=True,
         tracking=True
     )
+    card_no = fields.Char(
+        string='Card Number',
+        tracking=True
+    )
     employee_photo = fields.Image(
         string='Employee Photo',
         related='employee_id.avatar_1920',
+        readonly=True
+    )
+
+    province_id = fields.Many2one(
+        'res.country.state',
+        string='Province',
+        related='employee_id.job_province',
+        readonly=True
+    )
+
+    court_level = fields.Selection(
+        related='employee_id.court_level',
+        string='Court Level',
         readonly=True
     )
 
@@ -80,6 +98,12 @@ class EmployeeCard(models.Model):
         readonly=True,
         tracking=True
     )
+    execution_type = fields.Selection([
+        ('new', 'جدید'),
+        ('duplicate', 'مثنی'),
+        ('renewal', 'تمدید'),
+        ('conversion', 'تبدیل'),
+    ], string='Execution Type', tracking=True)
 
     english_name = fields.Char(
         string='English Name',
@@ -136,12 +160,26 @@ class EmployeeCard(models.Model):
         tracking=True
     )
 
+
+    def _check_job_status_before_print(self):
+        self.ensure_one()
+
+        if self.job_status != 'برحال':
+            raise ValidationError(
+                _('You cannot print this employee card because the employee job status is not "Active".')
+            )
+
     def action_print_employee_card(self):
         self.ensure_one()
 
+        # Validate employee job status
+        self._check_job_status_before_print()
+
+        # Prevent printing cancelled or expired cards
         if self.card_status in ['cancelled', 'expired']:
             raise UserError(_('This employee card cannot be printed.'))
 
+        # Validate employee category
         if not self.category:
             raise UserError(
                 _('Please select an employee category before printing.')
@@ -158,7 +196,9 @@ class EmployeeCard(models.Model):
         report_xmlid = report_xmlids.get(self.category)
 
         if not report_xmlid:
-            raise UserError(_('Please select an employee category before printing the employee card.'))
+            raise UserError(
+                _('Please select a valid employee category before printing.')
+            )
 
         report = self.env.ref(report_xmlid)
 
@@ -168,42 +208,27 @@ class EmployeeCard(models.Model):
                 'card_status': 'printed'
             })
 
-        # Print the employee card
         return report.report_action(self)
-
-    # def action_print_employee_card(self):
-    #     self.ensure_one()
-    #
-    #     if self.category == 'administrative':
-    #         return self.env.ref(
-    #             'egp_hr_recruitment.action_administrative_employee_card'
-    #         ).report_action(self)
-    #
-    #     elif self.category == 'service':
-    #         return self.env.ref(
-    #             'egp_hr_recruitment.action_service_employee_card'
-    #         ).report_action(self)
-    #
-    #     elif self.category == 'judicial':
-    #         return self.env.ref(
-    #             'egp_hr_recruitment.action_judical_employee_card'
-    #         ).report_action(self)
-    #
-    #     elif self.category == 'military':
-    #         return self.env.ref(
-    #             'egp_hr_recruitment.action_military_employee_card'
-    #         ).report_action(self)
-    #
-    #     raise UserError(
-    #         _('Please select an employee category before printing the employee card.')
-    #     )
 
     def action_print_arcs_employee_card(self):
         self.ensure_one()
+
+        # Validate employee job status
+        self._check_job_status_before_print()
+
+        # Prevent printing cancelled or expired cards
+        if self.card_status in ['cancelled', 'expired']:
+            raise UserError(_('This employee card cannot be printed.'))
+
+        # Change status from Draft to Printed
+        if self.card_status == 'draft':
+            self.write({
+                'card_status': 'printed'
+            })
+
         return self.env.ref(
             'egp_hr_recruitment.action_arcs_employee_card'
         ).report_action(self)
-
 
     def action_cancel_card(self):
         self.ensure_one()
@@ -225,11 +250,14 @@ class EmployeeCard(models.Model):
                 _('Only cancelled employee cards can be reset to draft.')
             )
 
-        self.write({
-            'card_status': 'draft'
-        })
+        self.write({'card_status': 'draft'})
 
         return True
+
+
+
+
+
 
     def action_expire_card(self):
         self.ensure_one()
