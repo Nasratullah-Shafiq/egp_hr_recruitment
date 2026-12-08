@@ -1,42 +1,64 @@
-from odoo import api, fields, models, _
-from odoo.exceptions import UserError
-from odoo.exceptions import ValidationError
+import re
 import urllib
 from datetime import datetime
+
 from dateutil.relativedelta import relativedelta
-import re
+from odoo import fields, models, api, _, Command
+from odoo.exceptions import UserError
+from odoo.exceptions import ValidationError
+
 
 class HrApplicant(models.Model):
     _inherit = "hr.applicant"
     _order = "total_marks desc"
-
-
 
     father_name = fields.Char(string='Father Name', required=True)
     last_name = fields.Char(string='Last Name')
     grand_father_name = fields.Char(string='Grand Father Name', required=True)
     partner_name = fields.Char(string="Applicant's Name", required=True)
     date_of_birth = fields.Date(string="Date of birth", required=True)
+
+    # P2 Information
+    execution_type = fields.Selection(
+        selection=lambda self: self.env['hr.employee']._fields['execution_type'].selection,
+        string='Execution Type',
+        default='جدیدالتقرر'
+    )
+    p2_form_no = fields.Char(string='P2 Form No',required=True)
+    p2_approval_date = fields.Date(string='P2 Approval Date',required=True)
+    organizer = fields.Char(string='Organizer',tracking=True,required=True)
+    arranger_id = fields.Char(string='Agreed By', tracking=True,required=True)
+    approver = fields.Char(string='Approver',tracking=True,required=True)
+
+    # address information
     country_id = fields.Many2one(
         'res.country',
         string="Country",
         default=lambda self: self.env.ref('base.af', raise_if_not_found=False),
     )
+    # Permanent Address
     province_id = fields.Many2one('res.country.state', string="Province", ondelete='cascade')
     district_id = fields.Many2one(
         "employee.district", string='District', ondelete='restrict', tracking=True,
     )
+    village = fields.Char(string="Village")
+    permanent_streets = fields.Char(string='Street', tracking=True)
+    permanent_home_number = fields.Integer(string='Home No', tracking=True)
+
+    # Current (Temporary) Address
+    current_province_id = fields.Many2one('res.country.state', string="Province", ondelete='cascade')
+    current_district_id = fields.Many2one(
+        "employee.district", string='District', ondelete='restrict', tracking=True,
+    )
+    current_village = fields.Char(string="Village")
+    current_streets = fields.Char(string='Street', tracking=True)
+    current_home_number = fields.Integer(string='Home No', tracking=True)
+
     stage_sequence = fields.Integer(
         string='Stage Sequence',
         related='stage_id.sequence',
         store=True,
     )
-    village = fields.Char(string="Village")
-    current_province_id = fields.Many2one('res.country.state', string="Province", ondelete='cascade')
-    current_district_id = fields.Many2one(
-        "employee.district", string='District', ondelete='restrict', tracking=True,
-    )
-    current_village = fields.Char(string="Current Village")
     comment = fields.Text(string="Comment", help="Add comments specific to this applicant",
                           groups="egp_hr_recruitment.group_recruitment_amir,egp_hr_recruitment.group_recruitment_expert")
 
@@ -87,70 +109,142 @@ class HrApplicant(models.Model):
                                    tracking=True,
                                    groups="hr_recruitment.group_hr_recruitment_user,egp_hr_recruitment.group_recruitment_amir,egp_hr_recruitment.group_recruitment_expert")
     job_id = fields.Many2one('hr.job', "Applied Job")
-    position_rank_id = fields.Selection(related='job_id.position_rank', string='Position Rank', store=True)
+    position_rank_id = fields.Many2one(related='job_id.rank_id', string='Position Rank', store=True,
+        readonly=True
+    )
+    position_type = fields.Selection(related='job_id.position_type', string='Position Type', store=True, readonly=True)
     position_code = fields.Char(related='job_id.code', string='Job Code', store=True)
     work_location_id = fields.Many2one(related='job_id.work_location_id', string='Work Location')
     job_department_id = fields.Many2one(related='job_id.department_id', string='Department')
     recruitment_date = fields.Date(string="Recruitment Date", readonly=True)
+    court_level = fields.Selection(related='job_id.department_id.court_level', string='Court Level', store=True,
+                                   readonly=True)
 
-    total_years_experience = fields.Selection([
-        ('1', '1'),
-        ('2', '2'),
-        ('3', '3'),
-        ('4', '4'),
-        ('5', '5'),
-        ('6', '6'),
-        ('7', '7'),
-        ('8', '8'),
-        ('9', '9'),
-        ('10', '10'),
-        ('11', 'Above than 10'),
-        ('12', 'none experience')
-    ], string='Total Years of Experience')
+    # =====================================================
+    # EDUCATION INFORMATION
+    # =====================================================
 
-    applicant_faculty_name = fields.Selection(
-        selection=[
-            ('computer_science', 'Computer Science'),
-            ('business_administration', 'Business Administration'),
-            ('engineering', 'Engineering'),
-            ('medicine', 'Medicine'),
-            ('law', 'Law'),
-            ('hr', 'HR'),
-            ('education', 'Education'),
-            ('arts', 'Arts'),
-            ('economics', 'Economics'),
-            ('agriculture', 'Agriculture'),
-            ('veterinary', 'Veterinary Science'),
-            ('environmental_science', 'Environmental Science'),
-            ('social_sciences', 'Social Sciences'),
-            ('psychology', 'Psychology'),
-            ('public_health', 'Public Health'),
-            ('pharmacy', 'Pharmacy'),
-            ('nursing', 'Nursing'),
-            ('political_science', 'Political Science'),
-            ('islamic_studies', 'Islamic Studies'),
-            ('architecture', 'Architecture'),
-            ('geography', 'Geography'),
-            ('mathematics', 'Mathematics'),
-            ('physics', 'Physics'),
-            ('chemistry', 'Chemistry'),
-            ('biology', 'Biology'),
-            ('sharia', 'Sharia'),
-            ('journalism', 'Journalism'),
-            ('fine_arts', 'Fine Arts'),
-            ('dari_literature', 'Dari Literature'),
-            ('pashto_literature', 'Pashto Literature'),
-            ('turkish_literature', 'Turkish Literature'),
-            ('public_administration', 'Public Administration'),
-            ('military_science', 'Military Science'),
-            ('mining_and_geology', 'Mining and Geology'),
-            ('telecommunication', 'Telecommunication'),
-            ('information_technology', 'Information Technology'),
-            ('information_system', 'Information System'),
-            ('software_engineering', 'Software Engineering'),
+    education_province_id = fields.Many2one('res.country.state', string='Province',
+                                            ondelete='restrict', domain="[('country_id', '=', education_country)]"
+                                            )
+    education_degree_id = fields.Many2one('employee.degree', string='Degree')
+    education_university_id = fields.Many2one('employee.university', string='University')
+    education_society_id = fields.Many2one('employee.society', string='Society')
+    education_faculty_id = fields.Many2one('employee.faculty', string='Faculty')
+    education_major_id = fields.Many2one('employee.major', string='Major')
+    education_duration = fields.Selection(
+        [
+            ('continued', 'Continued'),
+            ('interval_type', 'Interval Type')
         ],
-        string='Faculty Name',
+        string='Duration',
+        default='continued'
     )
+
+    education_type = fields.Selection(
+        [
+            ('military_education', 'Military Education'),
+            ('islamic_education', 'Islamic Education'),
+            ('modern_education', 'Modern Education')
+        ],
+        string='Education Type',
+        default='modern_education'
+    )
+
+    education_in_service = fields.Selection([('yes', 'Yes'), ('no', 'No')], string='In-Service', default='no')
+    education_start_date = fields.Date(string='Start Date')
+    education_end_date = fields.Date(string='End Date')
+    education_batch_no = fields.Integer(string='Batch No')
+
+    education_attachment_ids = fields.Many2many(
+        'ir.attachment',
+        'hr_applicant_experience_attachment_rel',
+        'applicant_id',
+        'attachment_id',
+        string='Attachments'
+    )
+
+    # =====================================================
+    # PREVIOUS EMPLOYMENT / EXPERIENCE INFORMATION
+    # =====================================================
+
+    organization_id = fields.Many2one('employee.organization', string="Organization", tracking=True)
+    job_position = fields.Char(string='Job', tracking=True)
+    department = fields.Char(string='Department', tracking=True)
+    grade_id = fields.Many2one('employee.grade', string="Grade", tracking=True)
+    step_id = fields.Many2one('employee.step', string="Step", tracking=True)
+    experience_type = fields.Selection([
+        ('formal', 'Formal'),
+        ('service', 'Service'),
+    ],
+        string='Employment Type',
+        required=True,
+        default='formal',
+        tracking=True
+    )
+
+    job_start_date = fields.Date(string='Start Date', tracking=True)
+    job_end_date = fields.Date(string='End Date', tracking=True)
+    organization_type = fields.Selection([
+        ('Civil', 'Civil'),
+        ('Military', 'Military'),
+        ('NGO', 'NGO'),
+        ('international_organization', 'International Organization'),
+        ('united_nations', 'United Nations'),
+    ],
+        string="Organization Type",
+        tracking=True
+    )
+    status_id = fields.Many2one(
+        'employee.status',
+        string="Status",
+        tracking=True,
+        required=True
+    )
+
+    duration_human_readable = fields.Char(
+        string="Service Duration",
+        compute="_compute_duration_human_readable",
+        store=True,
+        tracking=True
+    )
+    experience_attachment_ids = fields.Many2many(
+        'ir.attachment',
+        'hr_applicant_education_attachment_rel',
+        'applicant_id',
+        'attachment_id',
+        string='Attachments'
+    )
+
+    @api.depends('job_start_date', 'job_end_date')
+    def _compute_duration_human_readable(self):
+        for record in self:
+            if record.job_start_date:
+                start_date = record.job_start_date
+                end_date = record.job_end_date or fields.Date.today()
+
+                years = end_date.year - start_date.year
+                months = end_date.month - start_date.month
+                days = end_date.day - start_date.day
+
+                if days < 0:
+                    months -= 1
+                    # Borrow the number of days from the previous month.
+                    from calendar import monthrange
+                    previous_month = end_date.month - 1 or 12
+                    previous_year = end_date.year if end_date.month > 1 else end_date.year - 1
+                    days += monthrange(previous_year, previous_month)[1]
+
+                if months < 0:
+                    years -= 1
+                    months += 12
+
+                record.duration_human_readable = (
+                    f"{years} Years, {months} Months, {days} Days"
+                )
+            else:
+                record.duration_human_readable = False
+
 
     committee_members = fields.Many2many('hr.employee', string='Committee Members', tracking=True)
     committee_chief = fields.Many2one('hr.employee', string='Committee Chief', tracking=True)
@@ -167,15 +261,21 @@ class HrApplicant(models.Model):
     whatsapp_sent = fields.Boolean(string="WhatsApp Sent", default=False)
 
     attachment_ids = fields.Many2many('ir.attachment', string='Attachments', required=True)
-    tazkira_number = fields.Char("Tazkira Number", store=True, required=True, unique=True)
+
+    identification_no = fields.Char(
+        string="Identification No",
+        required=True,
+        copy=False,
+        index=True,
+    )
 
     education_country = fields.Many2one(
         'res.country',
         string="Education Country",
         default=lambda self: self.env.ref('base.af', raise_if_not_found=False),
     )
-    education_reference = fields.Char("Education Reference", store=True, required=True)
-    graduation_year = fields.Char("Graduation Year", store=True, required=True)
+
+    # graduation_year = fields.Char("Graduation Year", store=True, required=True)
     is_document_approved = fields.Boolean(string="Is Document Approved?")
 
     # job information and Lecturer fields
@@ -196,20 +296,35 @@ class HrApplicant(models.Model):
         store=True
     )
 
-    @api.constrains('tazkira_number', 'job_id')
-    def _check_unique_tazkira_per_job(self):
+    @api.onchange('identification_no')
+    def _onchange_identification_no(self):
         for record in self:
-            if record.tazkira_number and record.job_id:
-                # Check if another applicant with same tazkira_number exists for this job
+            if record.identification_no:
+                value = record.identification_no.replace('-', '')
+                value = ''.join(c for c in value if c.isdigit())
+                value = value[:13]
+
+                if len(value) > 8:
+                    record.identification_no = f"{value[:4]}-{value[4:8]}-{value[8:]}"
+                elif len(value) > 4:
+                    record.identification_no = f"{value[:4]}-{value[4:]}"
+                else:
+                    record.identification_no = value
+
+    @api.constrains('identification_no', 'job_id')
+    def _check_unique_identification_no_per_job(self):
+        for record in self:
+            if record.identification_no and record.job_id:
+                # Check if another applicant with same Id Card No exists for this job
                 existing = self.search([
-                    ('tazkira_number', '=', record.tazkira_number),
+                    ('identification_no', '=', record.identification_no),
                     ('job_id', '=', record.job_id.id),
                     ('id', '!=', record.id)  # Exclude current record when editing
                 ])
                 if existing:
                     raise ValidationError(_(
                         'An application with Tazkira Number %s already exists for this position.\n'
-                        'Duplicate applications are not allowed.' % record.tazkira_number
+                        'Duplicate applications are not allowed.' % record.identification_no
                     ))
 
     @api.depends('lecturer_time', 'lecturer_end_date', 'is_currently_lecturer')
@@ -362,29 +477,64 @@ class HrApplicant(models.Model):
 
     # automatic send email into applicant
     def write(self, vals):
-        res = super().write(vals)
+        vals = dict(vals)
 
-        #  Trigger only when stage changes
+        # Check whether the recruitment stage is changing
+        if 'stage_id' in vals:
+            new_stage = self.env['hr.recruitment.stage'].browse(vals['stage_id'])
+
+            # When the applicant reaches the Hired stage (sequence 4),
+            # automatically set the recruitment date.
+            if new_stage.exists() and new_stage.sequence == 4:
+                for rec in self:
+                    if not rec.recruitment_date:
+                        rec_vals = dict(vals)
+                        rec_vals['recruitment_date'] = fields.Date.context_today(rec)
+                        super(HrApplicant, rec).write(rec_vals)
+
+                # Send stage-related emails after updating the records.
+                for rec in self:
+                    if rec.stage_id.sequence == 1:
+                        template = self.env.ref(
+                            'egp_hr_recruitment.email_template_written_test',
+                            raise_if_not_found=False
+                        )
+                    elif rec.stage_id.sequence == 2:
+                        template = self.env.ref(
+                            'egp_hr_recruitment.email_template_interview',
+                            raise_if_not_found=False
+                        )
+                    else:
+                        template = False
+
+                    if template and rec.email_from:
+                        template.send_mail(rec.id, force_send=True)
+
+                return True
+
+        # Normal write operation for all other stage changes or field updates
+        result = super().write(vals)
+
+        # Send emails when the stage changes
         if 'stage_id' in vals:
             for rec in self:
-
-                stage_seq = rec.stage_id.sequence
-
-                #  AFTER SHORT LIST → SEND WRITTEN TEST
-                if stage_seq == 1:
-                    template = self.env.ref('egp_hr_recruitment.email_template_written_test')
-
-                #  AFTER WRITTEN TEST → SEND INTERVIEW
-                elif stage_seq == 2:
-                    template = self.env.ref('egp_hr_recruitment.email_template_interview')
-
+                if rec.stage_id.sequence == 1:
+                    template = self.env.ref(
+                        'egp_hr_recruitment.email_template_written_test',
+                        raise_if_not_found=False
+                    )
+                elif rec.stage_id.sequence == 2:
+                    template = self.env.ref(
+                        'egp_hr_recruitment.email_template_interview',
+                        raise_if_not_found=False
+                    )
                 else:
-                    continue
+                    template = False
 
-                #  SEND EMAIL
-                if rec.email_from:
+                if template and rec.email_from:
                     template.send_mail(rec.id, force_send=True)
-        return res
+
+        return result
 
     def action_set_status_short_list(self):
         self.set_stage_by_sequence(1)
@@ -399,12 +549,6 @@ class HrApplicant(models.Model):
                 raise UserError(_("Please enter the written test marks before moving to the Interview stage."))
         self.set_stage_by_sequence(3)
 
-    # def action_set_status_hired(self):
-    #     for record in self:
-    #         # Check if written_test_marks is filled
-    #         if record.interview_marks == 0.00:
-    #             raise UserError(_("Please enter the Interview mark before moving to the Hired stage."))
-    #     self.set_stage_by_sequence(4)
 
     def action_set_status_hired(self):
         for record in self:
@@ -461,29 +605,216 @@ class HrApplicant(models.Model):
             if record.sequence_number > 3 and record.interview_marks == 0.00:
                 raise ValidationError("Please Enter the Interview marks to go further !!!")
 
-    @api.model
-    def write(self, vals):
-        # Check if the state is being updated
-        if 'stage_id' in vals:
-            state = self.env['hr.recruitment.stage'].browse(vals['stage_id'])
-            # If the state is set to "Hired" (sequence == 5), set recruitment_date
-            if state.sequence == 4 and not self.recruitment_date:
-                vals['recruitment_date'] = fields.Date.context_today(self)
-        return super(HrApplicant, self).write(vals)
+
 
     def _get_employee_create_vals(self):
         self.ensure_one()
-        address_id = self.partner_id.address_get(['contact'])['contact']
-        address_sudo = self.env['res.partner'].sudo().browse(address_id)
 
-        # Call the super method to get default values
+        # Get standard Odoo employee values first.
         employee_vals = super(HrApplicant, self)._get_employee_create_vals()
-        # Add custom fields to the values
+
+        # =====================================================
+        # 1. PERSONAL INFORMATION
+        # =====================================================
+
         employee_vals.update({
-            'father_name': self.father_name,
-            'private_phone': self.partner_phone,
-            'recruitment_date': self.recruitment_date,
+            # Personal Information
+            'name': self.partner_name or self.name,
+            'father_name': self.father_name or False,
+            'grand_father_name': self.grand_father_name or False,
+
+            # Transfer DOB, not age
+            'emp_date_of_birth': self.date_of_birth or False,
+
+            'emp_gender': self.gender or False,
+            'identification_no': self.identification_no or False,
+
+            'work_email': self.email_from or False,
+            'private_phone': self.partner_phone or False,
+
+            'recruitment_date': self.recruitment_date or False,
+
+            # P2 Information
+            'p2_form_no': self.p2_form_no or False,
+            'p2_approval_date': self.p2_approval_date or False,
+            'organizer': self.organizer or False,
+            'arranger_id': self.arranger_id or False,
+            'approver': self.approver or False,
+
+            # Employee Execution Type
+            'execution_type': self.execution_type or False,
+
+            # Recruitment and Job Information
+            'job_id': self.job_id.id if self.job_id else False,
+            'grade_id': self.env['employee.grade'].search([
+                ('name', '=', self.job_id.rank_id.name),
+                ('position_type', '=', self.position_type),
+            ], limit=1).id if self.job_id and self.job_id.rank_id else False,
+            'position_type': self.position_type or False,
+            'work_location_id': self.work_location_id.id if self.work_location_id else False,
+            'department_id': self.job_department_id.id if self.job_department_id else False,
+            'court_level': self.court_level or False,
         })
+
+        # =====================================================
+        # 2. PERMANENT ADDRESS
+        # =====================================================
+
+        employee_vals.update({
+            'country_id': self.country_id.id or False,
+            'permanent_province': self.province_id.id or False,
+            'permanent_district': self.district_id.id or False,
+            'permanent_village': self.village or False,
+            'permanent_street': self.permanent_streets or False,
+        })
+
+        # =====================================================
+        # 3. CURRENT / TEMPORARY ADDRESS
+        # =====================================================
+
+        employee_vals.update({
+            'temporary_province': self.current_province_id.id or False,
+            'temporary_district': self.current_district_id.id or False,
+            'temporary_village': self.current_village or False,
+            'private_streets': self.current_streets or False,
+            'home_number': self.current_home_number or False,
+        })
+
+        # =====================================================
+        # 4. EDUCATION INFORMATION
+        # =====================================================
+
+        education_has_data = any([
+            self.education_province_id,
+            self.education_degree_id,
+            self.education_university_id,
+            self.education_society_id,
+            self.education_faculty_id,
+            self.education_major_id,
+            self.education_start_date,
+            self.education_end_date,
+            self.education_batch_no,
+            self.education_attachment_ids,
+        ])
+
+        if education_has_data:
+
+            education_type = self.education_type or 'modern_education'
+
+            education_vals = {
+                'country_id': self.education_country.id or False,
+                'province_id': self.education_province_id.id or False,
+                'degree_id': self.education_degree_id.id or False,
+                'university_id': self.education_university_id.id or False,
+                'society_id': self.education_society_id.id or False,
+                'faculty_id': self.education_faculty_id.id or False,
+                'major_id': self.education_major_id.id or False,
+
+                'education_duration': self.education_duration or 'continued',
+                'education_type': education_type,
+                'in_service': self.education_in_service or 'no',
+
+                'education_start_date': self.education_start_date or False,
+                'education_end_date': self.education_end_date or False,
+                'batch_no': self.education_batch_no or False,
+
+                # Education attachments
+                'attachments': [
+                    Command.set(self.education_attachment_ids.ids)
+                ],
+            }
+
+            education_field_map = {
+                'modern_education': 'modern_education_ids',
+                'islamic_education': 'islamic_education_ids',
+                'military_education': 'military_education_ids',
+            }
+
+            education_field = education_field_map.get(education_type)
+
+            if education_field:
+                employee_vals[education_field] = [
+                    Command.create(education_vals)
+                ]
+
+        # =====================================================
+        # 5. EXPERIENCE INFORMATION
+        # =====================================================
+
+        experience_has_data = any([
+            self.organization_id,
+            self.job_position,
+            self.department,
+            self.grade_id,
+            self.step_id,
+            self.job_start_date,
+            self.job_end_date,
+            self.organization_type,
+            self.experience_attachment_ids,
+        ])
+
+        if experience_has_data:
+
+            experience_type = self.experience_type or 'formal'
+
+            # Applicant department is Char, while employee.experience
+            # department is a Many2one field.
+            experience_department_id = False
+
+            if self.department:
+                department_record = self.env[
+                    'employee.experience.department'
+                ].search([
+                    ('name', '=', self.department.strip())
+                ], limit=1)
+
+                if not department_record:
+                    department_record = self.env[
+                        'employee.experience.department'
+                    ].create({
+                        'name': self.department.strip()
+                    })
+
+                experience_department_id = department_record.id
+
+            experience_vals = {
+                'organization_id': self.organization_id.id or False,
+                'position_title': self.job_position or False,
+                'department': experience_department_id or False,
+
+                'grade_id': self.grade_id.id or False,
+                'step_id': self.step_id.id or False,
+
+                'experience_type': experience_type,
+                'organization_type': self.organization_type or False,
+
+                'job_start_date': self.job_start_date or False,
+                'job_end_date': self.job_end_date or False,
+
+                'country_id': self.country_id.id or False,
+                'province_id': self.province_id.id or False,
+                'status_id': self.status_id.id if self.status_id else False,
+                'district': self.district_id.id or False,
+
+                # Experience attachments
+                'attachments': [
+                    Command.set(self.experience_attachment_ids.ids)
+                ],
+
+                # status_id intentionally omitted.
+            }
+
+            experience_field_map = {
+                'formal': 'formal_experience_ids',
+                'service': 'service_experience_ids',
+            }
+
+            experience_field = experience_field_map.get(experience_type)
+
+            if experience_field:
+                employee_vals[experience_field] = [
+                    Command.create(experience_vals)
+                ]
 
         return employee_vals
 
