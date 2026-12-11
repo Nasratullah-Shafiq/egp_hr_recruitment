@@ -7,8 +7,6 @@ class Job(models.Model):
                                        ,
                                        groups="hr.group_hr_user,egp_hr_recruitment.group_recruitment_amir,egp_hr_recruitment.group_recruitment_expert",
                                        tracking=True)
-
-
     hired_employee_names = fields.Char(
         compute='_compute_hired_employee_names'
     )
@@ -19,6 +17,20 @@ class Job(models.Model):
         readonly=True,
         help="Employee currently assigned to this job position.",
     )
+
+    is_occupied = fields.Boolean(
+        string='Position Occupied',
+        compute='_compute_is_occupied',
+        store=True,
+    )
+
+    @api.depends('employee_ids', 'employee_ids.active')
+    def _compute_is_occupied(self):
+        for job in self:
+            active_employees = job.employee_ids.filtered(
+                lambda employee: employee.active
+            )
+            job.is_occupied = bool(active_employees)
 
 
     @api.depends("employee_ids")
