@@ -7,7 +7,9 @@
         <field name="report_name">egp_hr_recruitment.administrative_employee_card</field>
         <field name="report_file">egp_hr_recruitment.administrative_employee_card</field>
         <field name="paperformat_id" ref="egp_hr_recruitment.paperformat_landscape_employee_card"/>
-        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_model_id" ref="model_hr_employee_card"/>
+        <field name="groups_id"
+           eval="[(6, 0, [ref('egp_hr.group_supreme_court_employee_officers')])]"/>
         <field name="binding_type">report</field>
     </record>
 
@@ -20,7 +22,9 @@
         <field name="report_file">egp_hr_recruitment.judical_employee_card</field>
         <!-- 85.6 × 54 mm ID Card Paper Format -->
         <field name="paperformat_id" ref="egp_hr_recruitment.paperformat_landscape_employee_card"/>
-        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_model_id" ref="model_hr_employee_card"/>
+        <field name="groups_id"
+           eval="[(6, 0, [ref('egp_hr.group_supreme_court_employee_officers')])]"/>
         <field name="binding_type">report</field>
     </record>
 
@@ -32,7 +36,9 @@
         <field name="report_name">egp_hr_recruitment.service_employee_card</field>
         <field name="report_file">egp_hr_recruitment.service_employee_card</field>
         <field name="paperformat_id" ref="egp_hr_recruitment.paperformat_landscape_employee_card"/>
-        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+         <field name="binding_model_id" ref="model_hr_employee_card"/>
+        <field name="groups_id"
+           eval="[(6, 0, [ref('egp_hr.group_supreme_court_employee_officers')])]"/>
         <field name="binding_type">report</field>
     </record>
 
@@ -44,7 +50,9 @@
         <field name="report_name">egp_hr_recruitment.military_employee_card</field>
         <field name="report_file">egp_hr_recruitment.military_employee_card</field>
         <field name="paperformat_id" ref="paperformat_portrait_employee_card"/>
-        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_model_id" ref="model_hr_employee_card"/>
+        <field name="groups_id"
+           eval="[(6, 0, [ref('egp_hr.group_supreme_court_employee_officers')])]"/>
         <field name="binding_type">report</field>
     </record>
 
@@ -57,7 +65,9 @@
         <field name="report_name">egp_hr_recruitment.arcs_employee_card</field>
         <field name="report_file">egp_hr_recruitment.arcs_employee_card</field>
         <field name="paperformat_id" ref="egp_hr_recruitment.paperformat_landscape_employee_card"/>
-        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_model_id" ref="model_hr_employee_card"/>
+        <field name="groups_id"
+           eval="[(6, 0, [ref('egp_hr.group_arcs_employee_officers')])]"/>
         <field name="binding_type">report</field>
     </record>
 
@@ -68,8 +78,10 @@
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">egp_hr_recruitment.arcs_temporary_employee_card</field>
         <field name="report_file">egp_hr_recruitment.arcs_temporary_employee_card</field>
-        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_model_id" ref="model_hr_employee_card"/>
         <field name="paperformat_id" ref="paperformat_portrait_employee_card"/>
+        <field name="groups_id"
+           eval="[(6, 0, [ref('egp_hr.group_arcs_employee_officers')])]"/>
         <field name="binding_type">report</field>
     </record>
 </odoo>
