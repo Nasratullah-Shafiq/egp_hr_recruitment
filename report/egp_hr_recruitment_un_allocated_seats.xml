@@ -114,7 +114,7 @@
                                         <t t-esc="data['position_title']"/>
                                     </td>
                                     <td style="padding: 8px; text-align: center; border: 1px solid #000;">
-                                        <t t-esc="data['position_rank']"/>
+                                        <t t-esc="data['rank_id']"/>
                                     </td>
                                     <td style="padding: 8px; text-align: center; border: 1px solid #000;">
                                         <t t-esc="data['no_of_recruitment']"/>
