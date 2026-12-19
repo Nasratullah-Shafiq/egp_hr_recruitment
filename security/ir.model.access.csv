@@ -64,11 +64,12 @@ access_res_partner_public,res.partner.public,base.model_res_partner,base.group_p
 access_applicant_computer_skill_recruitment_karshinas,applicant.skill,model_applicant_skill,egp_hr_recruitment.group_recruitment_expert,1,1,1,0
 access_applicant_computer_skill_recruitment_amir,applicant.skill,model_applicant_skill,egp_hr_recruitment.group_recruitment_amir,1,1,1,0
 
-
 access_res_country_state_recruitment_amir,res.country.state,model_res_country_state,egp_hr_recruitment.group_recruitment_amir,1,1,1,0
 access_res_country_group_recruitment_expert,res.country.state,model_res_country_state,egp_hr_recruitment.group_recruitment_expert,1,1,1,0
 
-access_employee_job_information_user,employee.job.information user,model_employee_job_information,base.group_user,1,1,1,1
-
+access_employee_job_assignment_user,employee.job.assignment user,model_employee_job_assignment,base.group_user,1,1,1,1
 
 access_employee_card_manager,employee.card.manager,model_hr_employee_card,base.group_user,1,1,1,1
+
+
+access_employee_service_officer,employee.service Officer,model_employee_service,base.group_user,1,1,1,1
