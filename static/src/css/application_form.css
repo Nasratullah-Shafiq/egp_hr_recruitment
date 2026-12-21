@@ -1,0 +1,599 @@
+/* =========================================================
+   MULTI-STEP RECRUITMENT APPLICATION
+   Odoo 17 - Frontend
+========================================================= */
+
+:root {
+    /* Official Odoo-style branding */
+    --msf-primary: #714B67;
+    --msf-primary-dark: #593A51;
+    --msf-primary-light: #F4EDF2;
+
+    --msf-success: #198754;
+    --msf-danger: #DC3545;
+
+    --msf-text: #344054;
+    --msf-muted: #667085;
+    --msf-border: #DDE3EA;
+    --msf-background: #F3F5F8;
+    --msf-white: #FFFFFF;
+}
+
+/* Original Odoo fields are retained for submission */
+.s_website_form_rows.two-columns-form {
+    display: none !important;
+}
+
+/* Main application container */
+.msf-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 30px auto 50px;
+    padding: 30px;
+    background: var(--msf-white);
+    border: 1px solid var(--msf-border);
+    border-radius: 16px;
+    box-shadow: var(--msf-shadow);
+    box-sizing: border-box;
+    color: var(--msf-text);
+}
+
+/* =========================================================
+   PROGRESS HEADER
+========================================================= */
+
+.msf-progress {
+    padding: 25px 25px 20px;
+    margin-bottom: 30px;
+    background: #f8faff;
+    border: 1px solid #e6ebf3;
+    border-radius: 12px;
+}
+
+.msf-progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.msf-progress-title {
+    color: var(--msf-primary);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.msf-progress-percentage {
+    color: var(--msf-primary);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.msf-progress-bar-wrapper {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    background: #e2e8f0;
+    border-radius: 20px;
+}
+
+.msf-progress-bar-fill {
+    width: 20%;
+    height: 100%;
+    background: var(--msf-primary);
+    border-radius: 20px;
+    transition: width 0.35s ease;
+}
+
+.progress-steps {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.step-item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    cursor: pointer;
+    text-align: center;
+}
+
+.step-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 9px;
+    color: #64748b;
+    background: #e9edf3;
+    border: 2px solid #dce3ec;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.step-label {
+    color: var(--msf-muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.step-item.active .step-circle {
+    color: var(--msf-white);
+    background: var(--msf-primary);
+    border-color: var(--msf-primary);
+    box-shadow: 0 0 0 5px rgba(38, 59, 99, 0.12);
+}
+
+.step-item.active .step-label {
+    color: var(--msf-primary);
+    font-weight: 700;
+}
+
+.step-item.completed .step-circle {
+    color: var(--msf-white);
+    background: var(--msf-success);
+    border-color: var(--msf-success);
+}
+
+.step-item.completed .step-label {
+    color: var(--msf-success);
+}
+
+/* =========================================================
+   STEP CONTENT
+========================================================= */
+
+.msf-step {
+    display: none;
+    animation: msfFadeIn 0.3s ease;
+}
+
+.msf-step.active-step {
+    display: block;
+}
+
+@keyframes msfFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Section cards */
+.section-card {
+    margin-bottom: 24px;
+    overflow: hidden;
+    background: var(--msf-white);
+    border: 1px solid var(--msf-border);
+    border-radius: 12px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 22px;
+    color: var(--msf-primary);
+    background: #f8faff;
+    border-bottom: 1px solid var(--msf-border);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.section-header i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    color: var(--msf-primary);
+    background: var(--msf-primary-light);
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.section-body {
+    padding: 24px;
+}
+
+/* Form fields */
+.msf-container .s_website_form_field {
+    margin-bottom: 20px;
+}
+
+.msf-container .s_website_form_field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.msf-container .form-control,
+.msf-container .form-select {
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 13px;
+    color: var(--msf-text);
+    background-color: #fff;
+    border: 1px solid #d5dce6;
+    border-radius: 7px;
+    font-size: 14px;
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.msf-container textarea.form-control {
+    min-height: 100px;
+}
+
+.msf-container .form-control:focus,
+.msf-container .form-select:focus {
+    border-color: var(--msf-primary);
+    box-shadow: 0 0 0 3px rgba(38, 59, 99, 0.10);
+    outline: none;
+}
+
+.msf-container .form-control:disabled,
+.msf-container .form-select:disabled {
+    cursor: not-allowed;
+    background: #f1f3f6;
+}
+
+.msf-container input[type="file"].form-control {
+    height: auto;
+    min-height: 45px;
+    padding: 8px;
+}
+
+.msf-container .text-muted {
+    display: block;
+    margin-top: 7px;
+    color: var(--msf-muted) !important;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.required-field label::after {
+    content: " *";
+    color: var(--msf-danger);
+}
+
+/* =========================================================
+   SKILLS
+========================================================= */
+
+.skill-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.skill-badge {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 10px 13px;
+    background: #fff;
+    border: 1px solid var(--msf-border);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.skill-badge:hover {
+    background: #f8faff;
+    border-color: #9aaac4;
+}
+
+.skill-badge input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin: 0 10px 0 0;
+    accent-color: var(--msf-primary);
+    cursor: pointer;
+}
+
+.skill-badge label {
+    margin: 0 !important;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 500 !important;
+    cursor: pointer;
+}
+
+.skill-badge:has(input:checked) {
+    background: var(--msf-primary-light);
+    border-color: var(--msf-primary);
+}
+
+/* Declaration */
+.msf-container .form-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding-left: 0;
+}
+
+.msf-container .form-check-input {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    cursor: pointer;
+    accent-color: var(--msf-primary);
+}
+
+.msf-container .form-check-label {
+    color: #344054;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   NAVIGATION BUTTONS
+========================================================= */
+
+.msf-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid var(--msf-border);
+}
+
+.msf-navigation button {
+    min-width: 145px;
+    min-height: 46px;
+    padding: 11px 22px;
+    border: 0;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-msf-prev {
+    color: #344054;
+    background: #eef1f5;
+}
+
+.btn-msf-prev:hover {
+    background: #e0e5ec;
+}
+
+.btn-msf-next,
+.btn-msf-submit {
+    margin-left: auto;
+    color: #fff;
+    background: var(--msf-primary);
+}
+
+.btn-msf-next:hover,
+.btn-msf-submit:hover {
+    background: var(--msf-primary-dark);
+}
+
+.msf-navigation button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   LOADING OVERLAY
+========================================================= */
+
+#msf-loading-overlay {
+    position: fixed;
+    z-index: 99999;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.96);
+    text-align: center;
+}
+
+#msf-loading-overlay.active {
+    display: flex;
+}
+
+.msf-loading-spinner {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 20px;
+    border: 5px solid #e5eaf1;
+    border-top-color: var(--msf-primary);
+    border-radius: 50%;
+    animation: msfSpin 0.8s linear infinite;
+}
+
+@keyframes msfSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.msf-loading-text {
+    color: var(--msf-primary);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.msf-loading-subtext {
+    margin-top: 8px;
+    color: var(--msf-muted);
+    font-size: 13px;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 767px) {
+    .msf-container {
+        margin: 15px auto 30px;
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    .msf-progress {
+        padding: 17px 12px;
+    }
+
+    .progress-steps {
+        gap: 2px;
+        margin-top: 20px;
+    }
+
+    .step-circle {
+        width: 31px;
+        height: 31px;
+        margin-bottom: 6px;
+        font-size: 12px;
+    }
+
+    .step-label {
+        max-width: 65px;
+        font-size: 10px;
+    }
+
+    .section-header {
+        padding: 14px 15px;
+        font-size: 14px;
+    }
+
+    .section-body {
+        padding: 17px 14px;
+    }
+
+    .skill-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .skill-badge {
+        padding: 9px;
+    }
+
+    .msf-navigation button {
+        min-width: 0;
+        flex: 1;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+    .step-label {
+        font-size: 9px;
+    }
+
+    .skill-group {
+        grid-template-columns: 1fr;
+    }
+}
+/* =========================================================
+   COMPLETED STEP CHECK MARKS
+========================================================= */
+
+.step-item.completed .step-circle {
+    color: #ffffff;
+    background: #198754;
+    border-color: #198754;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.step-item.completed .step-label {
+    color: #198754;
+}
+
+/* Current step */
+.step-item.active .step-circle {
+    color: #ffffff;
+    background: #714B67;
+    border-color: #714B67;
+    box-shadow: 0 0 0 5px rgba(113, 75, 103, 0.13);
+}
+
+.step-item.active .step-label {
+    color: #714B67;
+}
+
+/* =========================================================
+   AUTOMATIC DRAFT SAVING INDICATOR
+========================================================= */
+
+.msf-draft-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 14px;
+    color: #198754;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.msf-draft-status i {
+    font-size: 13px;
+}
+
+.msf-draft-status.saving {
+    color: #714B67;
+}
+
+.msf-draft-status.error {
+    color: #dc3545;
+}
+
+/* =========================================================
+   ODOO BRANDING FOR FORM FOCUS
+========================================================= */
+
+.msf-container .form-control:focus,
+.msf-container .form-select:focus {
+    border-color: #714B67;
+    box-shadow: 0 0 0 3px rgba(113, 75, 103, 0.12);
+}
+
+.msf-container .form-check-input:checked {
+    background-color: #714B67;
+    border-color: #714B67;
+}
+
+.msf-container .skill-badge:has(input:checked) {
+    background: #F4EDF2;
+    border-color: #714B67;
+}
+
+.btn-msf-next,
+.btn-msf-submit {
+    background: #714B67;
+}
+
+.btn-msf-next:hover,
+.btn-msf-submit:hover {
+    background: #593A51;
+}

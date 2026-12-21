@@ -107,7 +107,7 @@
                                         <strong>Tazkira Number</strong>
                                     </td>
                                     <td>
-                                        <t t-esc="o.tazkira_number or ''"/>
+                                        <t t-esc="o.identification_no or ''"/>
                                     </td>
                                     <td style="background-color: #f9f9f9;">
                                         <strong>Gender</strong>
@@ -247,7 +247,7 @@
                                         <br/>
                                         <span>
                                             <strong>Year of Graduation:</strong>
-                                            <t t-esc="o.graduation_year or ''"/>
+<!--                                            <t t-esc="o.graduation_year or ''"/>-->
                                         </span>
                                         <br/>
                                         <span>

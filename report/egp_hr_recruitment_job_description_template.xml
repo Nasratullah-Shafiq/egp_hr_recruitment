@@ -68,7 +68,7 @@
                                             <t t-esc="doc.creation_year"/>
                                         </td>
                                         <td>
-                                            <t t-esc="doc.position_rank"/>
+                                            <t t-esc="doc.rank_id.name"/>
                                         </td>
                                         <td>
                                             <t t-esc="doc.code"/>

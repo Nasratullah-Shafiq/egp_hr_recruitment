@@ -1,0 +1,1048 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =========================================================
+         SIGNUP PHONE FIELD
+    ========================================================== -->
+    <template id="signup_phone_field"
+              inherit_id="auth_signup.fields"
+              name="Add Phone on Signup Form">
+
+        <xpath expr="//div[hasclass('field-name')]" position="after">
+            <div class="mb-3 field-phone">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input type="tel"
+                       name="phone"
+                       id="phone"
+                       class="form-control form-control-sm"
+                       placeholder="Phone Number"
+                       t-att-value="phone or ''"
+                       required="required"/>
+            </div>
+        </xpath>
+
+    </template>
+
+
+    <!-- =========================================================
+         MULTI-STEP JOB APPLICATION FORM
+    ========================================================== -->
+    <template id="apply_job_inherit"
+              name="Apply for Job Inherit"
+              inherit_id="website_hr_recruitment.apply">
+
+
+        <!-- =====================================================
+             HIDE ORIGINAL WEBSITE FORM FIELDS
+        ====================================================== -->
+        <xpath expr="//div[hasclass('s_website_form_rows')]"
+               position="attributes">
+            <attribute name="style">display: none !important;</attribute>
+        </xpath>
+
+
+        <!-- =====================================================
+             LOADING OVERLAY
+        ====================================================== -->
+        <xpath expr="//div[hasclass('s_website_form_rows')]"
+               position="after">
+
+            <div id="msf-loading-overlay">
+                <div class="msf-loading-spinner"></div>
+
+                <div class="msf-loading-text">
+                    Submitting your application...
+                </div>
+
+                <div class="msf-loading-subtext">
+                    Please wait while we process your information.
+                </div>
+            </div>
+
+        </xpath>
+
+
+        <!-- =====================================================
+             MULTI-STEP FORM CONTENT
+        ====================================================== -->
+        <xpath expr="//div[hasclass('s_website_form_rows')]"
+               position="after">
+
+            <div class="msf-container">
+
+                <!-- PROGRESS -->
+                <div class="msf-progress">
+
+                    <div class="msf-progress-header">
+                        <span class="msf-progress-title">
+                            Application Progress
+                        </span>
+
+                        <span class="msf-progress-percentage"
+                              id="progressPercentage">
+                            20%
+                        </span>
+                    </div>
+
+                    <div class="msf-progress-bar-wrapper">
+                        <div class="msf-progress-bar-fill"
+                             id="mainProgressBar">
+                        </div>
+                    </div>
+
+                    <div class="progress-steps">
+
+                        <div class="step-item" data-step="1">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">Personal Info</div>
+                        </div>
+
+                        <div class="step-item" data-step="2">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">Address Details</div>
+                        </div>
+
+                        <div class="step-item" data-step="3">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">Education</div>
+                        </div>
+
+                        <div class="step-item" data-step="4">
+                            <div class="step-circle">4</div>
+                            <div class="step-label">Experience</div>
+                        </div>
+
+                        <div class="step-item" data-step="5">
+                            <div class="step-circle">5</div>
+                            <div class="step-label">Skills &amp; Docs</div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- =================================================
+                     STEP 1: PERSONAL INFORMATION
+                ================================================== -->
+                <div class="msf-step" data-step="1">
+
+                    <div class="section-card">
+
+                        <div class="section-header">
+                            <i class="fa fa-user-circle"></i>
+                            Personal Information
+                        </div>
+
+                        <div class="section-body">
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field required-field">
+                                        <label for="partner_name">First Name</label>
+                                        <input type="text"
+                                               id="partner_name"
+                                               name="partner_name"
+                                               class="form-control"
+                                               required="required"
+                                               t-att-value="request.env.user.partner_id.name or ''"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="last_name">Last Name</label>
+                                        <input type="text"
+                                               id="last_name"
+                                               name="last_name"
+                                               class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field required-field">
+                                        <label for="father_name">Father Name</label>
+                                        <input type="text"
+                                               id="father_name"
+                                               name="father_name"
+                                               class="form-control"
+                                               required="required"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field required-field">
+                                        <label for="grand_father_name">Grand Father Name</label>
+                                        <input type="text"
+                                               id="grand_father_name"
+                                               name="grand_father_name"
+                                               class="form-control"
+                                               required="required"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field required-field">
+                                        <label for="identification_no">Identification No</label>
+                                        <input type="text"
+                                               id="identification_no"
+                                               name="identification_no"
+                                               class="form-control"
+                                               required="required"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field required-field">
+                                        <label for="date_of_birth">Date of Birth</label>
+                                        <input type="date"
+                                               id="date_of_birth"
+                                               name="date_of_birth"
+                                               class="form-control"
+                                               required="required"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="age_display">Age</label>
+                                        <input type="text"
+                                               id="age_display"
+                                               class="form-control"
+                                               readonly="readonly"
+                                               placeholder="Age will be calculated"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="gender">Gender</label>
+                                        <select id="gender"
+                                                name="gender"
+                                                class="form-control">
+                                            <option value="">Select Gender</option>
+                                            <option value="male" selected="selected">Male</option>
+                                            <option value="female">Female</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="section-card">
+
+                        <div class="section-header">
+                            <i class="fa fa-phone"></i>
+                            Contact Information
+                        </div>
+
+                        <div class="section-body">
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="partner_phone">Phone Number</label>
+                                        <input type="tel"
+                                               id="partner_phone"
+                                               name="partner_phone"
+                                               class="form-control"
+                                               t-att-value="request.env.user.partner_id.phone or ''"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field required-field">
+                                        <label for="partner_mobile">WhatsApp Number</label>
+                                        <input type="tel"
+                                               id="partner_mobile"
+                                               name="partner_mobile"
+                                               class="form-control"
+                                               t-att-value="request.env.user.partner_id.mobile or request.env.user.partner_id.phone or ''"
+                                               required="required"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="s_website_form_field">
+                                        <label for="partner_email">Email</label>
+                                        <input type="email"
+                                               id="partner_email"
+                                               name="partner_email"
+                                               class="form-control"
+                                               t-att-value="request.env.user.partner_id.email or ''"/>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     STEP 2: ADDRESS INFORMATION
+                ================================================== -->
+                <div class="msf-step" data-step="2">
+
+                    <div class="section-card">
+
+                        <div class="section-header">
+                            <i class="fa fa-map-marker-alt"></i>
+                            Permanent Address
+                        </div>
+
+                        <div class="section-body">
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field required-field">
+                                        <label for="country_id">Country</label>
+                                        <select id="country_id"
+                                                name="country_id"
+                                                class="form-select"
+                                                required="required">
+                                            <option value="">Select Country...</option>
+
+                                            <t t-foreach="countries" t-as="country">
+                                                <option t-att-value="country.id"
+                                                        t-att-selected="'selected' if country.code == 'AF' else None">
+                                                    <t t-esc="country.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field required-field">
+                                        <label for="province_id">Province</label>
+                                        <select id="province_id"
+                                                name="province_id"
+                                                class="form-select"
+                                                required="required"
+                                                disabled="disabled">
+                                            <option value="">Select Province...</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="district_id">District</label>
+                                        <select id="district_id"
+                                                name="district_id"
+                                                class="form-select"
+                                                disabled="disabled">
+                                            <option value="">Select District...</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="village">Village/Nahia</label>
+                                        <input type="text"
+                                               id="village"
+                                               name="village"
+                                               class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="permanent_streets">Street</label>
+                                        <input type="text"
+                                               id="permanent_streets"
+                                               name="permanent_streets"
+                                               class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="permanent_home_number">Home Number</label>
+                                        <input type="number"
+                                               id="permanent_home_number"
+                                               name="permanent_home_number"
+                                               class="form-control"/>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="section-card">
+
+                        <div class="section-header">
+                            <i class="fa fa-home"></i>
+                            Current Address
+                        </div>
+
+                        <div class="section-body">
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field required-field">
+                                        <label for="current_province_id">Province</label>
+                                        <select id="current_province_id"
+                                                name="current_province_id"
+                                                class="form-select"
+                                                required="required"
+                                                disabled="disabled">
+                                            <option value="">Select Current Province...</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="current_district_id">District</label>
+                                        <select id="current_district_id"
+                                                name="current_district_id"
+                                                class="form-select"
+                                                disabled="disabled">
+                                            <option value="">Select Current District...</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="s_website_form_field">
+                                        <label for="current_village">Village/Nahia</label>
+                                        <input type="text"
+                                               id="current_village"
+                                               name="current_village"
+                                               class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="current_streets">Street</label>
+                                        <input type="text"
+                                               id="current_streets"
+                                               name="current_streets"
+                                               class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="current_home_number">Home Number</label>
+                                        <input type="number"
+                                               id="current_home_number"
+                                               name="current_home_number"
+                                               class="form-control"/>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     STEP 3: EDUCATION INFORMATION
+                ================================================== -->
+                <div class="msf-step" data-step="3">
+
+                    <div class="section-card">
+
+                        <div class="section-header">
+                            <i class="fa fa-graduation-cap"></i>
+                            Education Information
+                        </div>
+
+                        <div class="section-body">
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field required-field">
+                                        <label for="education_country">Country</label>
+                                        <select id="education_country"
+                                                name="education_country"
+                                                class="form-select"
+                                                required="required">
+                                            <option value="">Select Country...</option>
+
+                                            <t t-foreach="countries" t-as="country">
+                                                <option t-att-value="country.id"
+                                                        t-att-selected="'selected' if country.code == 'AF' else None">
+                                                    <t t-esc="country.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="education_province_id">Education Province</label>
+                                        <select id="education_province_id"
+                                                name="education_province_id"
+                                                class="form-select">
+                                            <option value="">Select Province...</option>
+
+                                            <t t-foreach="request.env['res.country.state'].sudo().search([])"
+                                               t-as="province">
+                                                <option t-att-value="province.id">
+                                                    <t t-esc="province.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field required-field">
+                                        <label for="education_faculty_id">Faculty</label>
+                                        <select id="education_faculty_id"
+                                                name="education_faculty_id"
+                                                class="form-select"
+                                                required="required">
+                                            <option value="">Select Faculty...</option>
+
+                                            <t t-foreach="request.env['employee.faculty'].sudo().search([])"
+                                               t-as="faculty">
+                                                <option t-att-value="faculty.id">
+                                                    <t t-esc="faculty.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="education_degree_id">Degree</label>
+                                        <select id="education_degree_id"
+                                                name="education_degree_id"
+                                                class="form-select">
+                                            <option value="">Select Degree...</option>
+
+                                            <t t-foreach="request.env['employee.degree'].sudo().search([])"
+                                               t-as="degree">
+                                                <option t-att-value="degree.id">
+                                                    <t t-esc="degree.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="education_university_id">University</label>
+                                        <select id="education_university_id"
+                                                name="education_university_id"
+                                                class="form-select">
+                                            <option value="">Select University...</option>
+
+                                            <t t-foreach="request.env['employee.university'].sudo().search([])"
+                                               t-as="university">
+                                                <option t-att-value="university.id">
+                                                    <t t-esc="university.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="education_major_id">Major</label>
+                                        <select id="education_major_id"
+                                                name="education_major_id"
+                                                class="form-select">
+                                            <option value="">Select Major...</option>
+
+                                            <t t-foreach="request.env['employee.major'].sudo().search([])"
+                                               t-as="major">
+                                                <option t-att-value="major.id">
+                                                    <t t-esc="major.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="education_type">Education Type</label>
+                                        <select id="education_type"
+                                                name="education_type"
+                                                class="form-select">
+                                            <option value="modern_education">Modern Education</option>
+                                            <option value="islamic_education">Islamic Education</option>
+                                            <option value="military_education">Military Education</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="education_duration">Education Duration</label>
+                                        <select id="education_duration"
+                                                name="education_duration"
+                                                class="form-select">
+                                            <option value="continued">Continued</option>
+                                            <option value="interval_type">Interval Type</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="education_start_date">Start Date</label>
+                                        <input type="date"
+                                               id="education_start_date"
+                                               name="education_start_date"
+                                               class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="education_end_date">End Date</label>
+                                        <input type="date"
+                                               id="education_end_date"
+                                               name="education_end_date"
+                                               class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="education_batch_no">Batch Number</label>
+                                        <input type="number"
+                                               id="education_batch_no"
+                                               name="education_batch_no"
+                                               class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="education_in_service">In Service</label>
+                                        <select id="education_in_service"
+                                                name="education_in_service"
+                                                class="form-select">
+                                            <option value="no">No</option>
+                                            <option value="yes">Yes</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="s_website_form_field">
+
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input"
+                                                   type="checkbox"
+                                                   id="is_document_approved"
+                                                   name="is_document_approved"
+                                                   value="1"
+                                                   role="switch"/>
+
+                                            <label class="form-check-label"
+                                                   for="is_document_approved">
+                                                <strong>
+                                                    Document Approved by Ministry of Higher Education?
+                                                </strong>
+                                            </label>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     STEP 4: WORK EXPERIENCE
+                ================================================== -->
+                <div class="msf-step" data-step="4">
+
+                    <div class="section-card">
+
+                        <div class="section-header">
+                            <i class="fa fa-briefcase"></i>
+                            Work Experience
+                        </div>
+
+                        <div class="section-body">
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="organization_id">Organization</label>
+
+                                        <select id="organization_id"
+                                                name="organization_id"
+                                                class="form-select">
+                                            <option value="">Select Organization...</option>
+
+                                            <t t-set="organizations"
+                                               t-value="request.env['employee.organization'].sudo().search([])"/>
+
+                                            <t t-foreach="organizations"
+                                               t-as="organization">
+                                                <option t-att-value="organization.id">
+                                                    <t t-esc="organization.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="job_position">Job Position</label>
+                                        <input type="text"
+                                               id="job_position"
+                                               name="job_position"
+                                               class="form-control"
+                                               placeholder="Enter your job position"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="department">Department</label>
+                                        <input type="text"
+                                               id="department"
+                                               name="department"
+                                               class="form-control"
+                                               placeholder="Enter department"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="experience_type">Experience Type</label>
+
+                                        <select id="experience_type"
+                                                name="experience_type"
+                                                class="form-select">
+                                            <option value="">Select Experience Type...</option>
+                                            <option value="formal">Formal</option>
+                                            <option value="service">Service</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="organization_type">Organization Type</label>
+
+                                        <select id="organization_type"
+                                                name="organization_type"
+                                                class="form-select">
+                                            <option value="">Select Organization Type...</option>
+                                            <option value="Civil">Civil</option>
+                                            <option value="Military">Military</option>
+                                            <option value="NGO">NGO</option>
+                                            <option value="international_organization">
+                                                International Organization
+                                            </option>
+                                            <option value="united_nations">
+                                                United Nations
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="grade_id">Grade</label>
+
+                                        <select id="grade_id"
+                                                name="grade_id"
+                                                class="form-select">
+                                            <option value="">Select Grade...</option>
+
+                                            <t t-set="grades"
+                                               t-value="request.env['employee.grade'].sudo().search([])"/>
+
+                                            <t t-foreach="grades" t-as="grade">
+                                                <option t-att-value="grade.id">
+                                                    <t t-esc="grade.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="step_id">Step</label>
+
+                                        <select id="step_id"
+                                                name="step_id"
+                                                class="form-select">
+                                            <option value="">Select Step...</option>
+
+                                            <t t-set="steps"
+                                               t-value="request.env['employee.step'].sudo().search([])"/>
+
+                                            <t t-foreach="steps" t-as="step">
+                                                <option t-att-value="step.id">
+                                                    <t t-esc="step.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="job_start_date">Start Date</label>
+                                        <input type="date"
+                                               id="job_start_date"
+                                               name="job_start_date"
+                                               class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="s_website_form_field">
+                                        <label for="job_end_date">End Date</label>
+                                        <input type="date"
+                                               id="job_end_date"
+                                               name="job_end_date"
+                                               class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="s_website_form_field">
+                                        <label for="experience_attachment_ids">
+                                            Experience Documents
+                                        </label>
+
+                                        <input type="file"
+                                               id="experience_attachment_ids"
+                                               name="experience_attachment_ids"
+                                               class="form-control"
+                                               multiple="multiple"/>
+
+                                        <small class="text-muted">
+                                            Upload your experience certificates or supporting
+                                            documents.
+                                        </small>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     STEP 5: SKILLS AND DOCUMENTS
+                ================================================== -->
+                <div class="msf-step" data-step="5">
+
+                    <div class="section-card">
+
+                        <div class="section-header">
+                            <i class="fa fa-laptop-code"></i>
+                            Computer Skills
+                        </div>
+
+                        <div class="section-body">
+                            <div class="s_website_form_field">
+
+                                <div class="skill-group">
+
+                                    <t t-set="skills"
+                                       t-value="request.env['applicant.skill'].sudo().search([])"/>
+
+                                    <t t-foreach="skills" t-as="skill">
+                                        <div class="skill-badge">
+
+                                            <input type="checkbox"
+                                                   class="computer-skill"
+                                                   name="computer_skill_ids"
+                                                   t-att-value="skill.id"
+                                                   t-att-id="'skill_' + str(skill.id)"/>
+
+                                            <label t-att-for="'skill_' + str(skill.id)">
+                                                <t t-esc="skill.name"/>
+                                            </label>
+
+                                        </div>
+                                    </t>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="section-card">
+
+                        <div class="section-header">
+                            <i class="fa fa-paperclip"></i>
+                            Attachments
+                        </div>
+
+                        <div class="section-body">
+
+                            <div class="s_website_form_field required-field">
+
+                                <label for="attachment_ids">
+                                    Upload Documents (CV, Certificates, etc.)
+                                </label>
+
+                                <input type="file"
+                                       id="attachment_ids"
+                                       name="attachment_ids"
+                                       class="form-control"
+                                       required="required"
+                                       multiple="multiple"/>
+
+                                <small class="text-muted">
+                                    You can select multiple files. Supported formats:
+                                    PDF, DOC, DOCX, JPG, PNG.
+                                </small>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <input type="hidden"
+                           name="type_of_application"
+                           value="online"/>
+
+
+                    <div class="section-card">
+
+                        <div class="section-header">
+                            <i class="fa fa-check-circle"></i>
+                            Declaration
+                        </div>
+
+                        <div class="section-body">
+
+                            <div class="form-check">
+
+                                <input type="checkbox"
+                                       id="declaration_check"
+                                       class="form-check-input"
+                                       required="required"/>
+
+                                <label class="form-check-label"
+                                       for="declaration_check">
+                                    I hereby declare that all the information provided
+                                    is true and correct to the best of my knowledge.
+                                </label>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     NAVIGATION BUTTONS
+                ================================================== -->
+                <div class="msf-navigation">
+
+                    <button type="button"
+                            class="btn-msf-prev"
+                            id="prevBtn"
+                            style="display:none;">
+                        ← Previous
+                    </button>
+
+                    <button type="button"
+                            class="btn-msf-next"
+                            id="nextBtn">
+                        Next →
+                    </button>
+
+                    <button type="submit"
+                            class="btn-msf-submit"
+                            id="submitBtn"
+                            style="display:none;">
+                        ✓ Submit Application
+                    </button>
+
+                </div>
+
+            </div>
+
+        </xpath>
+
+
+        <!-- =====================================================
+             ORIGINAL FORM CLASS
+        ====================================================== -->
+        <xpath expr="//div[@class='s_website_form_rows row s_col_no_bgcolor']"
+               position="attributes">
+
+            <attribute name="class">
+                s_website_form_rows row s_col_no_bgcolor two-columns-form
+            </attribute>
+
+        </xpath>
+
+
+        <xpath expr="//div[contains(@class, 's_website_form_rows') and contains(@class, 'row')]"
+               position="after"/>
+
+
+        <!-- =====================================================
+             REMOVE ORIGINAL WEBSITE FORM ELEMENTS
+        ====================================================== -->
+        <xpath expr="//div[@data-name='Field']//span[contains(@class, 'text-muted')]"
+               position="replace"/>
+
+        <xpath expr="//div[@data-name='Field' and .//input[@name='linkedin_profile']]"
+               position="replace"/>
+
+
+        <!-- =====================================================
+             FORM ATTRIBUTES
+        ====================================================== -->
+        <xpath expr="//form" position="attributes">
+            <attribute name="autocomplete">off</attribute>
+        </xpath>
+
+    </template>
+
+
+    <!-- =========================================================
+         SHOW ONLY VACANT JOB POSITIONS
+    ========================================================== -->
+    <template id="job_filtered_no_hired"
+              inherit_id="website_hr_recruitment.index"
+              name="Jobs - Show Only Unfilled Positions">
+
+        <xpath expr="//div[@class='row flex-column']/div[@t-foreach='jobs'][1]"
+               position="before">
+
+            <t t-set="jobs"
+               t-value="jobs.filtered(lambda job: not job.no_of_hired_employee)"/>
+
+        </xpath>
+
+    </template>
+
+</odoo>

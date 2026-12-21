@@ -63,6 +63,8 @@
         'views/hired_position_view.xml',
         'views/egp_hr_job_views.xml',
         'views/egp_hr_card_views.xml',
+        'views/employee_job_assignment_view.xml',
+        'views/egp_hr_employee_service_views.xml',
 
         # Committee View files
         'views/egp_hr_recruitment_committee_agent_view.xml',
@@ -71,7 +73,6 @@
 
         # Skills and Job Information View files
         'views/egp_hr_recruitment_skills.xml',
-        'views/employee_job_info_view.xml',
 
         # Recruitment Kanban View files
         'views/egp_hr_recruitment_inheritng_canban_box.xml',
@@ -83,7 +84,7 @@
         'views/apply_job_template.xml',
         'views/inherit_job_templates.xml',
         'views/res_company_views.xml',
-        'views/inherit_apply_template.xml',
+        'views/website_job_application_form.xml',
 
         # Contact Us View files
         'views/website_new_contact_us_form.xml',
@@ -98,8 +99,14 @@
     ],
     'assets': {
         'web.assets_frontend': [
+            # css file
+            'egp_hr_recruitment/static/src/css/application_form.css',
+
+            # Js files
             'egp_hr_recruitment/static/src/js/custom_job_detail.js',
             'egp_hr_recruitment/static/src/js/portal_location.js',
+            'egp_hr_recruitment/static/src/js/application_form.js',
+
         ],
     },
     'installable': True,
