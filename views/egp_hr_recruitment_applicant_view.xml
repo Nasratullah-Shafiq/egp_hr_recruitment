@@ -1,262 +1,504 @@
-<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
+
     <data>
-        <record id="egp_hr_recruitment_applicant_form_inherited" model="ir.ui.view">
-            <field name="name">egp_hr.recruitment.applicant.form</field>
+        <record id="view_hr_applicant_hide_refuse_button" model="ir.ui.view">
+            <field name="name">hr.applicant.hide.refuse.button</field>
             <field name="model">hr.applicant</field>
             <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
             <field name="arch" type="xml">
-                <xpath expr="//field[@name ='job_id']" position="after">
-                    <field name="position_code"/>
-                    <field name="position_rank_id"/>
-                    <field name="work_location_id"/>
-                    <field name="job_department_id" readonly="1"/>
-                </xpath>
-                
-                <xpath expr="//field[@name='email_from']" position="before">
-                    <field name="father_name" placeholder="Father Name" readonly="type_of_application != 'offline'"/>
-                    <field name="grand_father_name" placeholder="Grand Father Name"
-                           readonly="type_of_application != 'offline'"/>
-                    <field name="tazkira_number" placeholder="Tazkira number"
-                           readonly="type_of_application != 'offline'"/>
-                    <field name="date_of_birth" placeholder="Date of birth"
-                           readonly="type_of_application != 'offline'"/>
-                    <field name="age_display" readonly="1" string="Age (years)"/>
-                    <field name="gender"/>
-                </xpath>
-                           
-                <xpath expr="//field[@name='partner_phone']" position="after">
-                    <field name="native_language"/>
-                    <field name="other_language" invisible="native_language != 'other'"/>
-                </xpath>
-                <xpath expr="//field[@name='type_id']" position="after">
-                    <field name="total_years_experience" placeholder="Experience"
-                           readonly="type_of_application != 'offline'"/>
-                </xpath>
 
-                <xpath expr="//group[field[@name='job_id']]" position="before">
-                    <group string="Education information" name="education_information">
-                        <field name="education_country" readonly="type_of_application != 'offline'"/>
-                        <field name="applicant_faculty_name" readonly="type_of_application != 'offline'"/>
-                        <field name="education_reference" readonly="type_of_application != 'offline'"/>
-                        <field name="graduation_year" readonly="type_of_application != 'offline'"/>
-                        <field name="is_document_approved" readonly="type_of_application != 'offline'"/>
-                    </group>
-                </xpath>
-
-
-                <xpath expr="//group[field[@name='job_id']]" position="after">
-                    <group string="Permanent address information" name="permanent_address">
-                        <!--  address fields  -->
-                        <label for="country_id" string="Permanent Address"/>
-                        <div class="o_address_format">
-                            <field name="province_id" class="o_address_state" placeholder="Province"
-                                   domain="[('country_id','=',3)]"
-                                   options="{'no_open': True, 'no_create_edit': True}"
-                                   context="{'default_country_id': country_id}"
-                                   readonly="type_of_application != 'offline'"/>
-                            <field name="district_id" class="o_address_state" placeholder="District"
-                                   options="{'no_open': True, 'no_create_edit': True}"
-                                   domain="[('province_id','=',province_id)]"
-                                   readonly="type_of_application != 'offline'"/>
-                            <field name="village" placeholder="Village / Nahia"/>
-                            <field name="country_id" placeholder="Country" class="o_address_country"
-                                   options="{'no_open': True, 'no_create_edit': True}"
-                                   readonly="type_of_application != 'offline'"/>
-                        </div>
-                    </group>
-                </xpath>
-
-                <xpath expr="//group[@name='permanent_address']" position="after">
-                    <group string="Current address information" name="current_address">
-                        <label for="country_id" string="Current Address"/>
-                        <div class="o_address_format">
-                            <field name="current_province_id"
-                                   class="o_address_state"
-                                   placeholder="Province"
-                                   domain="[('country_id', '=', country_id)]"
-                                   options="{'no_open': True, 'no_create_edit': True}"
-                                   context="{'default_country_id': country_id}"
-                                   readonly="type_of_application != 'offline'"/>
-                            <field name="current_district_id" class="o_address_state" placeholder="Current District"
-                                   options="{'no_open': True, 'no_create_edit': True}"
-                                   domain="[('province_id','=',current_province_id)]"
-                                   readonly="type_of_application != 'offline'"/>
-                            <field name="current_village" placeholder="Village / Nahia"/>
-                            <field name="country_id" placeholder="Country" class="o_address_country"
-                                   options="{'no_open': True, 'no_create_edit': True}"
-                                   readonly="type_of_application != 'offline'"/>
-                        </div>
-                    </group>
-                </xpath>
-
-
-                <xpath expr="//group[@name='current_address']" position="after">
-                    <group string="Previous Job &amp; Lecturer information" name="previous_job_lecturer_info">
-                        <field name="previous_job" readonly="type_of_application != 'offline'"/>
-                        <field name="current_job" readonly="type_of_application != 'offline'"/>
-                        <field name="lecturer_time" readonly="type_of_application != 'offline'"/>
-                        <field name="lecturer_end_date" readonly="type_of_application != 'offline'"/>
-                        <field name="lecturer_duration_display" readonly="type_of_application != 'offline'"/>
-                        <field name="lecturer_level" options="{'no_open': True}"
-                               readonly="type_of_application != 'offline'"/>
-                        <field name="computer_skill_ids" widget="many2many_tags"
-                               readonly="type_of_application != 'offline'"/>
-                    </group>
-                </xpath>
-
-
-                <xpath expr="//field[@name='categ_ids']" position="after">
-                    <field name="written_test_marks"/>
-                    <field name="sequence_number"/>
-                    <field name="sequence_number1"/>
-                    <field name="interview_marks"/>
-                    <field name="total_marks"/>
-                </xpath>
-                <xpath expr="//field[@name='written_test_marks']" position="attributes">
-                    <attribute name="invisible">sequence_number in (0,1,4)</attribute>
-                </xpath>
-                <xpath expr="//field[@name='interview_marks']" position="attributes">
-                    <attribute name="invisible">sequence_number in (0,1,4)</attribute>
-                </xpath>
-                <xpath expr="//field[@name='total_marks']" position="attributes">
-                    <attribute name="invisible">sequence_number in (0,1,2,3)</attribute>
-                </xpath>
-                <xpath expr="//field[@name='sequence_number']" position="attributes">
-                    <attribute name="invisible">1</attribute>
-                </xpath>
-                <xpath expr="//field[@name='sequence_number1']" position="attributes">
-                    <attribute name="invisible">1</attribute>
-                </xpath>
-                <!-- Locate the refuse button and modify it I mean assign custom my egp group amir group-->
-                <xpath expr="//button[@name='archive_applicant']" position="attributes">
-                    <attribute name="groups">egp_hr_recruitment.group_recruitment_amir</attribute>
-                </xpath>
-                <xpath expr="//field[@name='type_id']" position="attributes">
-                    <attribute name="required">1</attribute>
-
-                </xpath>
-                <xpath expr="//field[@name='availability']" position="after">
-                    <field name="committee_members" widget="many2many_tags" invisible="1"/>
-                </xpath>
-                <xpath expr="//field[@name='committee_members']" position="after">
-                    <field name="committee_member_positions" invisible="1"/>
-                </xpath>
-                <xpath expr="//field[@name='committee_member_positions']" position="after">
-                    <field name="committee_chief" invisible="1"/>
-                </xpath>
-                <xpath expr="//field[@name='availability']" position="after">
-                    <field name="committee_team_id"/>
-                </xpath>
-                <!-- modify the partner_name field -->
-                <xpath expr="//field[@name='partner_name']" position="attributes">
-                    <attribute name="placeholder">Muhammad(PBUH)</attribute>
-                </xpath>
-                <xpath expr="//field[@name='committee_team_id']" position="after">
-                    <field name="comment"/>
-                </xpath>
-                <xpath expr="//field[@name='committee_chief']" position="after">
-                    <field name="type_of_application" readonly="True"/>
-                </xpath>
-                <!--invisible of Recruitor and Interviewers fields-->
-                <xpath expr="//field[@name='user_id']" position="attributes">
-                    <attribute name="invisible">1</attribute>
-                </xpath>
-                <!-- make odoo default department to invisible -->
-                <xpath expr="//field[@name='department_id']" position="attributes">
-                    <attribute name="invisible">1</attribute>
-                </xpath>
-                <!-- make odoo default  fields to readonly -->
-                <xpath expr="//field[@name='job_id']" position="attributes">
-                    <attribute name="readonly">1</attribute>
-                    <attribute name="widget">label</attribute>
-                    <!-- Prevent creating and opening related records -->
-                    <attribute name="options">{'no_create': True, 'no_open': True}</attribute>
-                </xpath>
-                <xpath expr="//field[@name='work_location_id']" position="attributes">
-                    <attribute name="readonly">1</attribute>
-                    <attribute name="widget">label</attribute>
-                    <!-- Prevent creating and opening related records -->
-                    <attribute name="options">{'no_create': True, 'no_open': True}</attribute>
-                </xpath>
-                <xpath expr="//field[@name='job_department_id']" position="attributes">
-                    <attribute name="readonly">1</attribute>
-                    <attribute name="widget">label</attribute>
-                    <!-- Prevent creating and opening related records -->
-                    <attribute name="options">{'no_create': True, 'no_open': True}</attribute>
-                </xpath>
-                <xpath expr="//field[@name='interviewer_ids']" position="attributes">
-                    <attribute name="invisible">1</attribute>
-                </xpath>
-                <xpath expr="//field[@name='email_cc']" position="attributes">
-                    <attribute name="invisible">1</attribute>
-                </xpath>
-                <xpath expr="//field[@name='priority']" position="attributes">
-                    <attribute name="invisible">1</attribute>
-                </xpath>
-                <xpath expr="//field[@name='availability']" position="attributes">
-                    <attribute name="invisible">1</attribute>
-                </xpath>
-                <!--change the name to Applicant Full Name-->
-                <xpath expr="//field[@name='partner_name']" position="attributes">
-                    <attribute name="string">Applicant Full Name</attribute>
-                </xpath>
-                <!-- Add the statusbar widget at the top of the form -->
-                <xpath expr="//field[@name='stage_id']" position="attributes">
-                    <attribute name="options">{'fold_field': 'fold', 'clickable': '0'}</attribute>
-                </xpath>
-
-                <!-- change mobile string into WhatsApp -->
-                <xpath expr="//field[@name='partner_mobile']" position="attributes">
-                    <attribute name="string">WhatsApp</attribute>
-                </xpath>
-
-
-                <xpath expr="//header" position="inside">
-                    <!-- Add email notification button in header -->
-                    <field name="stage_id" invisible="1"/>
+                <!-- Make stage sequence available to the view -->
+                <xpath expr="//form/sheet" position="inside">
                     <field name="stage_sequence" invisible="1"/>
+                </xpath>
 
-                    <button name="action_send_stage_notification"
-                            type="object"
-                            string="Send Notification"
-                            class="btn-primary"
-                            invisible="stage_sequence in [0, 1]"/>
+                <!-- Hide Refuse button at stage sequence 4 -->
+                <xpath expr="//button[@name='archive_applicant']" position="attributes">
+                    <attribute name="invisible">not active or stage_sequence == 4</attribute>
+                </xpath>
 
-                    <!--invisible="('stage_id.sequence','not in',[1,2])"-->
+            </field>
+        </record>
 
-                    <button name="action_set_status_short_list"
-                            type="object"
-                            string="Short List"
-                            class="btn-secondary"
-                            invisible="sequence_number1 in [1,2,3,4]"
-                            confirm="Are you sure you want to move to the Short List stage?"/>
-                    <button name="action_set_status_written_test"
-                            type="object"
-                            string="Written Test"
-                            class="btn-success"
-                            invisible="sequence_number1 in [0,2,3,4]"
-                            confirm="Are you sure you want to move to the Written Test stage?"
-                    />
-                    <button name="action_set_status_interview"
-                            type="object"
-                            string="Interview"
-                            invisible="sequence_number1 in [0,1,3,4]"
-                            class="btn-success"
-                            confirm="Are you sure you want to move to the Interview stage?"/>
+        <record id="egp_hr_recruitment_applicant_form_inherited" model="ir.ui.view">
+            <field name="name">egp.hr.recruitment.applicant.form</field>
+            <field name="model">hr.applicant</field>
+            <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+            <field name="arch" type="xml">
 
-                    <button name="action_set_status_hired"
-                            type="object"
-                            string="Hired"
-                            class="btn-warning"
-                            invisible="sequence_number1 in [0,1,2,4]"
-                            confirm="Are you sure you want to move to the Hired stage?"/>
+                <xpath expr="//form" position="replace">
+
+                    <form string="Recruitment Form" class="o_applicant_form">
+
+                        <!-- Hidden Technical Fields -->
+                        <field name="company_id" invisible="1"/>
+                        <field name="application_status" invisible="1"/>
+                        <field name="emp_id" invisible="1"/>
+                        <field name="meeting_ids" invisible="1"/>
+                        <field name="refuse_reason_id" invisible="1"/>
+                        <field name="email_normalized" invisible="1"/>
+                        <field name="partner_phone_sanitized" invisible="1"/>
+                        <field name="partner_mobile_sanitized" invisible="1"/>
+                        <field name="emp_is_active" invisible="1"/>
+                        <field name="active" invisible="1"/>
+
+                        <!-- Recruitment Workflow Fields -->
+                        <field name="sequence_number" invisible="1"/>
+                        <field name="sequence_number1" invisible="1"/>
+                        <field name="stage_sequence" invisible="1"/>
+                        <field name="stage_id" invisible="1"/>
+
+                        <field name="committee_members" invisible="1"/>
+                        <field name="committee_member_positions" invisible="1"/>
+                        <field name="committee_chief" invisible="1"/>
+
+                        <header>
+
+                            <button string="Create Employee"
+                                    name="create_employee_from_applicant"
+                                    type="object"
+                                    data-hotkey="q"
+                                    groups="hr_recruitment.group_hr_recruitment_user"
+                                    class="o_create_employee"
+                                    invisible="emp_id or not active or not date_closed"/>
+
+                            <button string="Refuse"
+                                    name="archive_applicant"
+                                    type="object"
+                                    data-hotkey="d"
+                                    groups="egp_hr_recruitment.group_recruitment_amir"
+                                    invisible="not active"/>
+
+                            <button string="Restore"
+                                    name="toggle_active"
+                                    type="object"
+                                    data-hotkey="x"
+                                    invisible="active"/>
+
+                            <button name="action_send_stage_notification"
+                                    type="object"
+                                    string="Send Notification"
+                                    class="btn-primary"
+                                    invisible="stage_sequence in [0, 1]"/>
+
+                            <button name="action_set_status_short_list"
+                                    type="object"
+                                    string="Short List"
+                                    class="btn-secondary"
+                                    invisible="sequence_number1 in [1, 2, 3, 4]"
+                                    confirm="Are you sure you want to move to the Short List stage?"/>
+
+                            <button name="action_set_status_written_test"
+                                    type="object"
+                                    string="Written Test"
+                                    class="btn-success"
+                                    invisible="sequence_number1 in [0, 2, 3, 4]"
+                                    confirm="Are you sure you want to move to the Written Test stage?"/>
+
+                            <button name="action_set_status_interview"
+                                    type="object"
+                                    string="Interview"
+                                    class="btn-success"
+                                    invisible="sequence_number1 in [0, 1, 3, 4]"
+                                    confirm="Are you sure you want to move to the Interview stage?"/>
+
+                            <button name="action_set_status_hired"
+                                    type="object"
+                                    string="Hired"
+                                    class="btn-warning"
+                                    invisible="sequence_number1 in [0, 1, 2, 4]"
+                                    confirm="Are you sure you want to move to the Hired stage?"/>
+
+                            <field name="stage_id"
+                                   widget="statusbar"
+                                   options="{'fold_field': 'fold', 'clickable': False}"/>
+
+                        </header>
+
+                        <sheet>
+
+                            <!-- Smart Buttons -->
+                            <div class="oe_button_box" name="button_box">
+
+                                <button name="action_open_employee"
+                                        type="object"
+                                        class="oe_stat_button"
+                                        icon="fa-id-card-o"
+                                        groups="hr.group_hr_user"
+                                        invisible="not (emp_id or emp_is_active)">
+
+                                    <div class="o_field_widget o_stat_info">
+                                        <span class="o_stat_value">
+                                            <field name="employee_name" readonly="1"/>
+                                        </span>
+                                        <span class="o_stat_text">Employee</span>
+                                    </div>
+                                </button>
+
+                                <button name="action_applications_email"
+                                        class="oe_stat_button"
+                                        icon="fa-pencil"
+                                        type="object"
+                                        context="{'active_test': False}"
+                                        invisible="application_count == 0">
+
+                                    <field name="application_count"
+                                           widget="statinfo"
+                                           string="Other Applications"/>
+                                </button>
+
+                                <button name="action_makeMeeting"
+                                        class="oe_stat_button"
+                                        icon="fa-calendar"
+                                        type="object"
+                                        invisible="not id">
+
+                                    <div class="o_field_widget o_stat_info">
+                                        <span class="o_stat_text">
+                                            <field name="meeting_display_text"/>
+                                        </span>
+                                        <span class="o_stat_value">
+                                            <field name="meeting_display_date" readonly="1"/>
+                                        </span>
+                                    </div>
+                                </button>
+
+                            </div>
+
+                            <!-- Status Ribbons -->
+                            <widget name="web_ribbon"
+                                    title="Refused"
+                                    bg_color="text-bg-danger"
+                                    invisible="application_status != 'refused'"/>
+
+                            <widget name="web_ribbon"
+                                    title="Archived"
+                                    bg_color="text-bg-danger"
+                                    invisible="application_status != 'archived'"/>
+
+                            <widget name="web_ribbon"
+                                    title="Hired"
+                                    invisible="application_status != 'hired'"/>
+
+                            <!-- Applicant Title -->
+                            <div class="oe_title pe-0">
+
+                                <label for="name" class="oe_edit_only"/>
+
+                                <h1 class="d-flex justify-content-between align-items-center">
+                                    <field name="name"
+                                           options="{'line_breaks': False}"
+                                           widget="text"
+                                           placeholder="Applicant Position"/>
+                                </h1>
+
+                                <h2 class="o_row">
+                                    <div>
+                                        <label for="partner_name"
+                                               class="oe_edit_only"
+                                               string="Applicant Full Name"/>
+                                        <field name="partner_name"
+                                               string="Applicant Full Name"
+                                               placeholder="Muhammad(PBUH)"/>
+                                    </div>
+                                </h2>
+
+                            </div>
+
+                            <!-- Applicant Personal Information -->
+
+                            <!-- Main Two-Column Layout -->
+                            <group col="2">
+
+                                <!-- LEFT SIDE: Personal Information -->
+                                <group string="Personal Information" col="2">
+
+                                    <field name="father_name"
+                                           placeholder="Father Name"
+                                           readonly="type_of_application != 'offline'"/>
+
+                                    <field name="grand_father_name"
+                                           placeholder="Grand Father Name"
+                                           readonly="type_of_application != 'offline'"/>
+
+                                    <field name="identification_no"
+                                           placeholder="Identification No"
+                                           readonly="type_of_application != 'offline'"/>
+
+                                    <field name="date_of_birth"
+                                           placeholder="Date of Birth"
+                                           readonly="type_of_application != 'offline'"/>
+
+                                    <field name="age_display" string="Age (Years)" readonly="1"/>
+                                    <field name="gender"/>
+                                    <field name="email_from" widget="email"/>
+                                    <field name="partner_phone" widget="phone"/>
+                                    <field name="partner_mobile" string="WhatsApp" widget="phone"/>
+                                    <field name="linkedin_profile" widget="url"/>
+                                    <field name="native_language"/>
+                                    <field name="other_language"
+                                           invisible="native_language != 'other'"/>
+
+                                </group>
+
+                                <!-- RIGHT SIDE: P2 + Recruitment -->
+                                <group col="1">
+
+                                    <group string="P2 Form Information">
+                                        <field name="execution_type"/>
+                                        <field name="p2_form_no"/>
+                                        <field name="p2_approval_date"/>
+                                        <field name="arranger_id"/>
+                                        <field name="approver"/>
+                                        <field name="organizer"/>
+                                    </group>
+
+                                    <group string="Recruitment Information">
+                                        <field name="committee_team_id"/>
+                                        <field name="comment"/>
+                                        <field name="type_of_application"
+                                               readonly="True"/>
+                                        <field name="date_closed" invisible="not date_closed"/>
+                                        <field name="committee_members" widget="many2many_tags" invisible="1"/>
+                                        <field name="committee_member_positions" invisible="1"/>
+                                        <field name="committee_chief" invisible="1"/>
+                                        <field name="sequence_number"
+                                               invisible="1"/>
+                                        <field name="sequence_number1"
+                                               invisible="1"/>
+                                        <field name="written_test_marks"
+                                               invisible="sequence_number in [0, 1, 4]"/>
+                                        <field name="interview_marks"
+                                               invisible="sequence_number in [0, 1, 4]"/>
+                                        <field name="total_marks"
+                                               invisible="sequence_number in [0, 1, 2, 3]"/>
+
+                                    </group>
+
+                                </group>
+
+                            </group>
+
+
+                            <!-- Education Information -->
+                            <group string="Education Information" col="2">
+                                <group>
+                                    <field name="education_country"/>
+                                    <field name="education_province_id"/>
+                                    <field name="education_degree_id"/>
+                                    <field name="education_type"/>
+                                    <field name="education_society_id"
+                                           invisible="education_type not in ['military_education', 'islamic_education']"/>
+                                    <field name="education_university_id"
+                                           invisible="education_type != 'modern_education'"/>
+                                    <field name="education_faculty_id"/>
+                                    <field name="education_major_id"/>
+
+                                </group>
+
+                                <group>
+                                    <field name="education_duration"/>
+                                    <field name="education_in_service"/>
+                                    <field name="education_start_date"/>
+                                    <field name="education_end_date"/>
+                                    <field name="education_batch_no"/>
+                                    <field name="is_document_approved"/>
+                                    <field name="education_attachment_ids" widget="many2many_binary" nolabel="1"/>
+                                </group>
+
+                            </group>
+
+                            <group string="Experience Information" col="2">
+                                <group>
+                                    <field name="organization_id"/>
+                                    <field name="experience_type" invisible="1"/>
+                                    <field name="job_position"/>
+                                    <field name="department"/>
+                                    <field name="grade_id"/>
+                                    <field name="step_id"/>
+                                </group>
+                                <group>
+                                    <field name="status_id"/>
+                                    <field name="organization_type"/>
+                                    <field name="job_start_date"/>
+                                    <field name="job_end_date"/>
+                                    <field name="duration_human_readable" readonly="1"/>
+                                    <field name="experience_attachment_ids"
+                                           widget="many2many_binary"
+                                           nolabel="1"/>
+                                </group>
+                            </group>
+
+                            <!-- Employee Address Information -->
+                            <group>
+                                <group string="Permanent Address Information" name="permanent_address">
+                                    <field name="country_id"
+                                           placeholder="Country"
+                                           options="{'no_open': True, 'no_create_edit': True}"
+                                           readonly="type_of_application != 'offline'"/>
+                                    <field name="province_id" domain="[('country_id', '=', country_id)]"/>
+                                    <field name="district_id"
+                                           placeholder="Permanent District"
+                                           domain="[('province_id', '=', province_id)]"
+                                           options="{'no_open': True, 'no_create_edit': True}"
+                                           readonly="type_of_application != 'offline'"/>
+
+<!--                                    <field name="village_id"-->
+<!--                                           placeholder="Permanent Village"-->
+<!--                                           readonly="type_of_application != 'offline'"/>-->
+
+                                    <field name="permanent_streets"
+                                           placeholder="Permanent Street"
+                                           readonly="type_of_application != 'offline'"/>
+
+                                    <field name="permanent_home_number"
+                                           placeholder="Permanent Home Number"
+                                           readonly="type_of_application != 'offline'"/>
+
+                                </group>
+
+
+                                <!-- Current (Temporary) Address Information -->
+                                <group string="Current Address Information" name="current_address">
+
+                                    <field name="current_province_id"
+                                           placeholder="Current Province"
+                                           domain="[('country_id', '=', country_id)]"
+                                           options="{'no_open': True, 'no_create_edit': True}"
+                                           context="{'default_country_id': country_id}"
+                                           readonly="type_of_application != 'offline'"/>
+
+                                    <field name="current_district_id"
+                                           placeholder="Current District"
+                                           domain="[('province_id', '=', current_province_id)]"
+                                           options="{'no_open': True, 'no_create_edit': True}"
+                                           readonly="type_of_application != 'offline'"/>
+
+<!--                                    <field name="current_village_id"-->
+<!---->
+<!--                                           placeholder="Current Village"-->
+<!--                                           readonly="type_of_application != 'offline'"/>-->
+<!---->
+<!--                                    <field name="current_village"-->
+<!--                                           placeholder="Current Village"-->
+<!--                                           readonly="type_of_application != 'offline'"/>-->
+<!---->
+                                    <field name="current_streets"
+                                           placeholder="Current Street"
+                                           readonly="type_of_application != 'offline'"/>
+
+                                    <field name="current_home_number"
+                                           placeholder="Current Home Number"
+                                           readonly="type_of_application != 'offline'"/>
+
+                                </group>
+                            </group>
+
+                            <!-- Previous Employment Information -->
+                            <group>
+
+                                <group string="Previous Job and Lecturer Information"
+                                       name="previous_job_lecturer_info">
+                                    <field name="previous_job"
+                                           readonly="type_of_application != 'offline'"/>
+                                    <field name="current_job"
+                                           readonly="type_of_application != 'offline'"/>
+                                    <field name="lecturer_time"
+                                           readonly="type_of_application != 'offline'"/>
+                                    <field name="lecturer_end_date"
+                                           readonly="type_of_application != 'offline'"/>
+                                    <field name="lecturer_duration_display"
+                                           readonly="1"/>
+
+                                    <field name="lecturer_level"
+                                           options="{'no_open': True}"
+                                           readonly="type_of_application != 'offline'"/>
+
+                                    <field name="computer_skill_ids"
+                                           widget="many2many_tags"
+                                           readonly="type_of_application != 'offline'"/>
+
+                                </group>
+
+                                <!-- Job and Tashkil Information -->
+
+                                <group string="Job Position Applied for Information">
+
+                                    <field name="job_id"
+                                           readonly="1"
+                                           widget="label"
+                                           options="{'no_create': True, 'no_open': True}"/>
+
+                                    <field name="position_code"/>
+                                    <field name="position_rank_id"/>
+                                    <field name="position_type"/>
+                                    <field name="work_location_id"
+                                           readonly="1"
+                                           widget="label"
+                                           options="{'no_create': True, 'no_open': True}"/>
+
+                                    <field name="job_department_id"
+                                           readonly="1"
+                                           widget="label"
+                                           options="{'no_create': True, 'no_open': True}"/>
+
+                                    <field name="court_level"
+                                           readonly="1"
+                                           widget="label"
+                                           options="{'no_create': True, 'no_open': True}"/>
+
+                                    <field name="department_id" invisible="1"/>
+
+                                </group>
+
+                                <!--                                <group>-->
+
+                                <!--                                    <field name="written_test_marks"-->
+                                <!--                                           invisible="sequence_number in [0, 1, 4]"/>-->
+                                <!--                                    <field name="interview_marks"-->
+                                <!--                                           invisible="sequence_number in [0, 1, 4]"/>-->
+                                <!--                                    <field name="total_marks"-->
+                                <!--                                           invisible="sequence_number in [0, 1, 2, 3]"/>-->
+
+                                <!--                                </group>-->
+
+
+                            </group>
+
+                            <!-- Application Details -->
+                            <notebook>
+
+                                <page string="Application Summary"
+                                      name="application_summary">
+
+                                    <field name="description"
+                                           placeholder="Motivations..."/>
+
+                                </page>
+
+                            </notebook>
+
+                        </sheet>
+
+                        <!-- Chatter -->
+                        <div class="o_attachment_preview"
+                             groups="hr_recruitment.group_applicant_cv_display"/>
+
+                        <div class="oe_chatter">
+
+                            <field name="message_follower_ids"/>
+
+                            <field name="activity_ids"/>
+
+                            <field name="message_ids"
+                                   options="{'open_attachments': True}"/>
+
+                        </div>
+
+                    </form>
 
                 </xpath>
-                <xpath expr="//field[@name='stage_id']" position="attributes">
-                    <attribute name="clickable">0</attribute>
-                    <attribute name="options">{'clickable':False}</attribute>
-                </xpath>
+
             </field>
         </record>
     </data>
