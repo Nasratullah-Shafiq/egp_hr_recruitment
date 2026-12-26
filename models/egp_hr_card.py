@@ -105,29 +105,11 @@ class EmployeeCard(models.Model):
         ('conversion', 'تبدیل'),
     ], string='Execution Type', tracking=True)
 
-    english_name = fields.Char(
-        string='English Name',
-        related='employee_id.english_name',
-        store=True,
-    )
+    english_name = fields.Char(string='English Name', required=True,)
+    english_father_name = fields.Char(string='English Father Name', required=True,)
+    english_job_position = fields.Char(string='English Job Position', required=True,)
 
-    english_father_name = fields.Char(
-        string='English Father Name',
-        related='employee_id.english_father_name',
-        store=True,
-    )
-
-    english_job_position = fields.Char(
-        string='English Job Position',
-        related='employee_id.english_job_position',
-        store=True,
-
-    )
-
-    card_count = fields.Integer(
-        string='Card Count',
-        default=1
-    )
+    card_count = fields.Integer(string='Card Count', default=1)
 
     # =========================================================
     # CARD INFORMATION
