@@ -41,7 +41,12 @@ class HrApplicant(models.Model):
     district_id = fields.Many2one(
         "employee.district", string='District', ondelete='restrict', tracking=True,
     )
-    village = fields.Char(string="Village")
+    # village = fields.Many2one('employee.village', string='Village', ondelete='restrict',)
+    village_id = fields.Many2one(
+        'employee.village',
+        string='Village',
+        ondelete='restrict',
+    )
     permanent_streets = fields.Char(string='Street', tracking=True)
     permanent_home_number = fields.Integer(string='Home No', tracking=True)
 
@@ -50,7 +55,12 @@ class HrApplicant(models.Model):
     current_district_id = fields.Many2one(
         "employee.district", string='District', ondelete='restrict', tracking=True,
     )
-    current_village = fields.Char(string="Village")
+    # current_village = fields.Many2one('employee.village', string='Village', ondelete='restrict', )
+    current_village_id = fields.Many2one(
+        'employee.village',
+        string='Village',
+        ondelete='restrict',
+    )
     current_streets = fields.Char(string='Street', tracking=True)
     current_home_number = fields.Integer(string='Home No', tracking=True)
 
