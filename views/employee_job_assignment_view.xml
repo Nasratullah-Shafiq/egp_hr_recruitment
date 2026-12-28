@@ -3,16 +3,15 @@
 <odoo>
 
     <!-- ========================================================= -->
-    <!-- Employee Job Information - Tree View                      -->
+    <!-- Employee Job Assignment - Tree View                       -->
     <!-- ========================================================= -->
 
-    <record id="view_employee_job_information_tree" model="ir.ui.view">
-        <field name="name">employee.job.information.tree</field>
-        <field name="model">employee.job.information</field>
+    <record id="view_employee_job_assignment_tree" model="ir.ui.view">
+        <field name="name">employee.job.assignment.tree</field>
+        <field name="model">employee.job.assignment</field>
         <field name="arch" type="xml">
-            <tree string="Employee Job Information">
+            <tree string="Employee Job Assignment">
                 <field name="employee_id"/>
-
                 <field name="execution_type"/>
                 <field name="p2_form_no"/>
                 <field name="p2_approval_date"/>
@@ -23,21 +22,22 @@
                 <field name="grade_id"/>
                 <field name="transfer_date"/>
             </tree>
-
         </field>
-
     </record>
 
+
     <!-- ========================================================= -->
-    <!-- Employee Job Information - Form View                      -->
+    <!-- Employee Job Assignment - Form View                       -->
     <!-- ========================================================= -->
 
-    <record id="view_employee_job_information_form" model="ir.ui.view">
-        <field name="name">employee.job.information.form</field>
-        <field name="model">employee.job.information</field>
+    <record id="view_employee_job_assignment_form" model="ir.ui.view">
+        <field name="name">employee.job.assignment.form</field>
+        <field name="model">employee.job.assignment</field>
         <field name="arch" type="xml">
-            <form string="Employee Job Information">
+            <form string="Employee Job Assignment">
+
                 <header>
+
                     <!-- Approve -->
                     <button name="action_send_to_employee"
                             string="Approve"
@@ -57,11 +57,12 @@
                     <field name="status"
                            widget="statusbar"
                            statusbar_visible="draft,in_progress,approved"/>
+
                 </header>
 
                 <sheet>
-                    <!-- Employee -->
 
+                    <!-- Employee Information -->
                     <group string="Employee Information">
 
                         <group>
@@ -69,15 +70,17 @@
                             <field name="father_names" readonly="1"/>
                             <field name="grand_father_names" readonly="1"/>
                         </group>
+
                         <group>
                             <field name="job_id" readonly="1"/>
                             <field name="department_id" readonly="1"/>
                         </group>
+
                     </group>
 
 
-                    <!-- Job Information -->
-                    <group string="Employee Job Information">
+                    <!-- Job Assignment Information -->
+                    <group string="Employee Job Assignment">
 
                         <group>
                             <field name="execution_type"/>
@@ -85,44 +88,52 @@
                             <field name="p2_approval_date"/>
                             <field name="country_id"/>
                             <field name="province_id"/>
-                            <field name="job_district" domain="[('province_id', '=', province_id)]"/>
-                            <field name="employee_department_id"/>
-                            <field name="employee_job_id"/>
+                            <field name="job_district"
+                                   domain="[('province_id', '=', province_id)]"/>
+                            <field name="approval_date"/>
                             <field name="grade_id"/>
+                            <field name="transfer_reason"/>
                         </group>
 
                         <group>
-
                             <field name="court_level"/>
-                            <field name="approval_date"/>
-                            <field name="transfer_reason"/>
+                            <field name="employee_department_id" domain="[('court_level', '=', court_level)]"/>
+                            <field name="employee_job_id" domain="[('department_id', '=', employee_department_id)]"/>
+
                             <field name="organizer"/>
                             <field name="arranger_id"/>
                             <field name="approver"/>
                             <field name="transfer_date"/>
-                            <field name="attachments" widget="many2many_binary"/>
+                            <field name="attachments"
+                                   widget="many2many_binary"/>
                         </group>
+
                     </group>
+
                 </sheet>
+
                 <!-- Chatter -->
                 <div class="oe_chatter">
                     <field name="message_follower_ids"/>
                     <field name="activity_ids"/>
                     <field name="message_ids"/>
                 </div>
+
             </form>
         </field>
     </record>
 
+
     <!-- ========================================================= -->
-    <!-- Employee Job Information - Search View                    -->
+    <!-- Employee Job Assignment - Search View                     -->
     <!-- ========================================================= -->
 
-    <record id="view_employee_job_information_search" model="ir.ui.view">
-        <field name="name">employee.job.information.search</field>
-        <field name="model">employee.job.information</field>
+    <record id="view_employee_job_assignment_search" model="ir.ui.view">
+        <field name="name">employee.job.assignment.search</field>
+        <field name="model">employee.job.assignment</field>
         <field name="arch" type="xml">
-            <search string="Search Employee Job Information">
+
+            <search string="Search Employee Job Assignments">
 
                 <!-- Search Fields -->
                 <field name="employee_id"/>
@@ -134,41 +145,55 @@
 
                 <!-- Search Panel -->
                 <searchpanel>
-                    <field name="execution_type" string="Execution Type" enable_counters="1"/>
+                    <field name="execution_type"
+                           string="Execution Type"
+                           enable_counters="1"/>
                 </searchpanel>
 
             </search>
+
         </field>
     </record>
 
 
     <!-- ========================================================= -->
-    <!-- Employee Job Information - Action                         -->
+    <!-- Employee Job Assignment - Action                          -->
     <!-- ========================================================= -->
 
-    <record id="action_employee_job_information" model="ir.actions.act_window">
-        <field name="name">Employee Job Information</field>
-        <field name="res_model">employee.job.information</field>
+    <record id="action_employee_job_assignment"
+            model="ir.actions.act_window">
+
+        <field name="name">Employee Job Assignment</field>
+        <field name="res_model">employee.job.assignment</field>
         <field name="view_mode">tree,form</field>
-        <field name="view_id" ref="view_employee_job_information_tree"/>
+        <field name="view_id"
+               ref="view_employee_job_assignment_tree"/>
+
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                Create a new Employee Job Information record.
+                Create a new Employee Job Assignment record.
             </p>
         </field>
+
     </record>
 
 
     <!-- ========================================================= -->
-    <!-- Employee Job Information - Menu                           -->
+    <!-- Employee Job Assignment - Menu                            -->
     <!-- ========================================================= -->
 
     <menuitem
-            id="menu_employee_job_information"
-            name="Employee Job Information"
+            id="menu_employee_job_assignment"
+            name="Job Assignment"
             parent="hr_recruitment.menu_hr_recruitment_root"
-            action="action_employee_job_information"
             sequence="20"
+    />
+    <menuitem
+            id="menu_employee_job_assignment_sub"
+            name="Job Assignment"
+            parent="menu_employee_job_assignment"
+            action="action_employee_job_assignment"
+            sequence="10"
     />
 
 </odoo>

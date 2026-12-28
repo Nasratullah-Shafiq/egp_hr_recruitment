@@ -21,9 +21,7 @@
                     <field name="father_name" readonly="True"/>
                     <field name="gender" readonly="True"/>
                 </xpath>
-                <xpath expr="//field[@name='father_name']" position="after">
-                    <field name="applicant_faculty_name"/>
-                </xpath>
+
                 <xpath expr="//field[@name='email_from']" position="after">
                     <field name="written_test_marks"/>
                     <field name="interview_marks"/>

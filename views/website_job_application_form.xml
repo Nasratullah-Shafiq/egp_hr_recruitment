@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
     <!-- =========================================================
@@ -214,11 +213,12 @@
                                 </div>
 
                                 <div class="col-md-6">
-                                    <div class="s_website_form_field">
+                                    <div class="s_website_form_field required-field">
                                         <label for="gender">Gender</label>
                                         <select id="gender"
                                                 name="gender"
-                                                class="form-control">
+                                                class="form-control"
+                                                required="required">
                                             <option value="">Select Gender</option>
                                             <option value="male" selected="selected">Male</option>
                                             <option value="female">Female</option>
@@ -265,13 +265,14 @@
                                 </div>
 
                                 <div class="col-md-12">
-                                    <div class="s_website_form_field">
+                                    <div class="s_website_form_field required-field">
                                         <label for="partner_email">Email</label>
                                         <input type="email"
                                                id="partner_email"
                                                name="partner_email"
                                                class="form-control"
-                                               t-att-value="request.env.user.partner_id.email or ''"/>
+                                               t-att-value="request.env.user.partner_id.email or ''"
+                                               required="required"/>
                                     </div>
                                 </div>
 
@@ -290,7 +291,7 @@
                     <div class="section-card">
 
                         <div class="section-header">
-                            <i class="fa fa-map-marker-alt"></i>
+                            <i class="fa fa-home"></i>
                             Permanent Address
                         </div>
 
@@ -642,7 +643,6 @@
 
                                 <div class="col-md-12">
                                     <div class="s_website_form_field">
-
                                         <div class="form-check form-switch">
                                             <input class="form-check-input"
                                                    type="checkbox"
@@ -658,7 +658,6 @@
                                                 </strong>
                                             </label>
                                         </div>
-
                                     </div>
                                 </div>
 
@@ -856,41 +855,130 @@
                 ================================================== -->
                 <div class="msf-step" data-step="5">
 
-                    <div class="section-card">
+<div class="section-card">
 
-                        <div class="section-header">
-                            <i class="fa fa-laptop-code"></i>
-                            Computer Skills
-                        </div>
+    <div class="section-header">
+        <i class="fa fa-desktop"></i>
+        Computer Skills
+    </div>
 
-                        <div class="section-body">
-                            <div class="s_website_form_field">
+    <div class="section-body">
 
-                                <div class="skill-group">
+        <!-- Existing predefined skills -->
+        <div class="s_website_form_field">
 
-                                    <t t-set="skills"
-                                       t-value="request.env['applicant.skill'].sudo().search([])"/>
+            <label class="form-label fw-bold">
+                Select Your Computer Skills
+            </label>
 
-                                    <t t-foreach="skills" t-as="skill">
-                                        <div class="skill-badge">
+            <div class="skill-group">
 
-                                            <input type="checkbox"
-                                                   class="computer-skill"
-                                                   name="computer_skill_ids"
-                                                   t-att-value="skill.id"
-                                                   t-att-id="'skill_' + str(skill.id)"/>
+                <t t-set="skills"
+                   t-value="request.env['applicant.skill'].sudo().search([], order='name asc')"/>
 
-                                            <label t-att-for="'skill_' + str(skill.id)">
-                                                <t t-esc="skill.name"/>
-                                            </label>
+                <t t-foreach="skills" t-as="skill">
+                    <div class="skill-badge">
 
-                                        </div>
-                                    </t>
+                        <input type="checkbox"
+                               class="computer-skill"
+                               name="computer_skill_ids"
+                               t-att-value="skill.id"
+                               t-att-id="'skill_' + str(skill.id)"/>
 
-                                </div>
-                            </div>
-                        </div>
+                        <label t-att-for="'skill_' + str(skill.id)">
+                            <t t-esc="skill.name"/>
+                        </label>
+
                     </div>
+                </t>
+
+            </div>
+        </div>
+
+        <hr class="my-4"/>
+
+        <!-- Additional custom skills -->
+        <div class="s_website_form_field">
+
+            <label class="form-label fw-bold">
+                Other Computer Skills
+            </label>
+
+            <p class="text-muted">
+                If you have additional computer skills that are not
+                listed above, you can add them below.
+            </p>
+
+            <div id="custom_skills_container">
+
+                <div class="custom-skill-row d-flex align-items-center gap-2 mb-2">
+
+                    <input type="text"
+                           name="custom_computer_skills"
+                           class="form-control custom-computer-skill"
+                           placeholder="Enter another computer skill"/>
+
+                    <button type="button"
+                            class="btn btn-outline-danger remove-custom-skill"
+                            title="Remove skill"
+                            style="display:none;">
+                        <i class="fa fa-trash"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button type="button"
+                    id="add_custom_skill"
+                    class="btn btn-outline-primary mt-2">
+
+                <i class="fa fa-plus me-1"></i>
+                Add Another Skill
+
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!--                    <div class="section-card">-->
+
+<!--                        <div class="section-header">-->
+<!--                            <i class="fa fa-laptop-code"></i>-->
+<!--                            Computer Skills-->
+<!--                        </div>-->
+
+<!--                        <div class="section-body">-->
+<!--                            <div class="s_website_form_field">-->
+
+<!--                                <div class="skill-group">-->
+
+<!--                                    <t t-set="skills"-->
+<!--                                       t-value="request.env['applicant.skill'].sudo().search([])"/>-->
+
+<!--                                    <t t-foreach="skills" t-as="skill">-->
+<!--                                        <div class="skill-badge">-->
+
+<!--                                            <input type="checkbox"-->
+<!--                                                   class="computer-skill"-->
+<!--                                                   name="computer_skill_ids"-->
+<!--                                                   t-att-value="skill.id"-->
+<!--                                                   t-att-id="'skill_' + str(skill.id)"/>-->
+
+<!--                                            <label t-att-for="'skill_' + str(skill.id)">-->
+<!--                                                <t t-esc="skill.name"/>-->
+<!--                                            </label>-->
+
+<!--                                        </div>-->
+<!--                                    </t>-->
+
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
 
 
                     <div class="section-card">
@@ -943,6 +1031,8 @@
 
                                 <input type="checkbox"
                                        id="declaration_check"
+                                       name="declaration_check"
+                                       value="1"
                                        class="form-check-input"
                                        required="required"/>
 
@@ -1019,10 +1109,29 @@
 
 
         <!-- =====================================================
-             FORM ATTRIBUTES
+             FORM ATTRIBUTES AND SUBMISSION ROUTE
         ====================================================== -->
-        <xpath expr="//form" position="attributes">
+        <xpath expr="//form[.//div[contains(@class, 's_website_form_rows')]]"
+               position="attributes">
+
+            <attribute name="method">post</attribute>
+            <attribute name="enctype">multipart/form-data</attribute>
             <attribute name="autocomplete">off</attribute>
+            <attribute name="t-attf-action">/jobs/apply/submit/#{job.id}</attribute>
+
+        </xpath>
+
+
+        <!-- =====================================================
+             CSRF TOKEN
+        ====================================================== -->
+        <xpath expr="//form[.//div[contains(@class, 's_website_form_rows')]]"
+               position="inside">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   t-att-value="request.csrf_token()"/>
+
         </xpath>
 
     </template>

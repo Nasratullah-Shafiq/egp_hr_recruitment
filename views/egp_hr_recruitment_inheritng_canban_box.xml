@@ -10,88 +10,87 @@
                     <attribute name="records_draggable">false</attribute>
                 </xpath>
             </field>
-            
+
         </record>
         <!-- add Hired state in hr.job kanban view -->
+        <!--        <record id="inherit_hr_job_kanban_view" model="ir.ui.view">-->
+        <!--            <field name="name">hr.job.kanban.inherit</field>-->
+        <!--            <field name="model">hr.job</field>-->
+        <!--            <field name="inherit_id" ref="hr_recruitment.view_hr_job_kanban"/>-->
+        <!--            <field name="arch" type="xml">-->
+        <!--                <xpath expr="//kanban/field[@name='no_of_hired_employee']" position="after">-->
+        <!--                    <field name="hired_employee_names"/>-->
+        <!--                </xpath>-->
+
+        <!--                <xpath expr="//div[@class='container o_recruitment_job_container o_kanban_card_content mt-0 mt-sm-3']"-->
+        <!--                       position="before">-->
+        <!--                    <field name="employee_id"/>-->
+        <!--                    <templates>-->
+        <!--                        <t t-name="card">-->
+
+        <!--                            &lt;!&ndash; Your card content &ndash;&gt;-->
+
+        <!--                            <div t-if="record.employee_id.raw_value" class="mt-2">-->
+        <!--                                <i class="fa fa-user me-1 text-primary"/>-->
+        <!--                                <strong>Employee:</strong>-->
+
+        <!--                                <span class="ms-1">-->
+        <!--                                    <span-->
+        <!--                                            style="-->
+        <!--                                                background-color: #28a745;-->
+        <!--                                                color: white;-->
+        <!--                                                border-radius: 15px;-->
+        <!--                                                padding: 4px 12px;-->
+        <!--                                                font-weight: 500;-->
+        <!--                                                display: inline-block;-->
+        <!--                                            "-->
+        <!--                                            t-esc="record.employee_id.value"-->
+        <!--                                    />-->
+        <!--                                </span>-->
+        <!--                            </div>-->
+
+        <!--                        </t>-->
+        <!--                    </templates>-->
+        <!--                </xpath>-->
+        <!--            </field>-->
+        <!--        </record>-->
+
+
         <record id="inherit_hr_job_kanban_view" model="ir.ui.view">
             <field name="name">hr.job.kanban.inherit</field>
             <field name="model">hr.job</field>
             <field name="inherit_id" ref="hr_recruitment.view_hr_job_kanban"/>
             <field name="arch" type="xml">
+
+                <!-- Load custom fields into the Kanban -->
                 <xpath expr="//kanban/field[@name='no_of_hired_employee']" position="after">
                     <field name="hired_employee_names"/>
-                </xpath>
-
-                <xpath expr="//div[@class='container o_recruitment_job_container o_kanban_card_content mt-0 mt-sm-3']"
-                       position="before">
-
-                    <!--                    <div t-if="record.hired_employee_names.raw_value" class="mt-2">-->
-                    <!--                        <i class="fa fa-user-check me-1 text-success"/>-->
-                    <!--                        <strong>Hired:</strong>-->
-
-                    <!--                        <span class="ms-1">-->
-                    <!--                            <t t-foreach="record.hired_employee_names.raw_value.split(', ')" t-as="emp">-->
-                    <!--                                <span-->
-                    <!--                                        class="me-1"-->
-                    <!--                                        style="-->
-                    <!--                    background-color: #28a745;-->
-                    <!--                    color: white;-->
-                    <!--                    border-radius: 15px;-->
-                    <!--                    padding: 4px 12px;-->
-                    <!--                    font-weight: 500;-->
-                    <!--                    display: inline-block;-->
-                    <!--                "-->
-                    <!--                                        t-esc="emp"-->
-                    <!--                                />-->
-                    <!--                            </t>-->
-                    <!--                        </span>-->
-                    <!--                    </div>-->
                     <field name="employee_id"/>
-
-                    <templates>
-                        <t t-name="card">
-
-                            <!-- Your card content -->
-
-                            <div t-if="record.employee_id.raw_value" class="mt-2">
-                                <i class="fa fa-user me-1 text-primary"/>
-                                <strong>Employee:</strong>
-
-                                <span class="ms-1">
-                                    <span
-                                            style="
-                            background-color: #28a745;
-                            color: white;
-                            border-radius: 15px;
-                            padding: 4px 12px;
-                            font-weight: 500;
-                            display: inline-block;
-                        "
-                                            t-esc="record.employee_id.value"
-                                    />
-                                </span>
-                            </div>
-
-                        </t>
-                    </templates>
-                    <!-- display in another way -->
-
-                    <!--                    <div t-if="record.hired_employee_names.raw_value" class="mt-2">-->
-                    <!--                        <i class="fa fa-user-check me-1 text-success"/>-->
-                    <!--                        <strong>-->
-                    <!--                            Hired (<t t-esc="record.no_of_hired_employee.raw_value"/>):-->
-                    <!--                        </strong>-->
-
-                    <!--                        <span class="badge bg-light text-dark ms-2"-->
-                    <!--                              t-att-title="record.hired_employee_names.raw_value">-->
-                    <!--                            View Names-->
-                    <!--                        </span>-->
-                    <!--                    </div>-->
-
-
+                    <field name="is_occupied"/>
+                    <field name="website_published"/>
                 </xpath>
+
+                <!-- Display occupancy status -->
+                <xpath expr="//t[@t-name='kanban-box']//div[contains(@class, 'o_kanban_card_header')]" position="after">
+                    <div class="mt-2">
+                        <strong>Position Occupied:</strong>
+                        <span t-esc="record.is_occupied.raw_value"/>
+                    </div>
+                </xpath>
+
+                <!-- Hide New Applications button when occupied -->
+<!--                <xpath expr="//t[@t-name='kanban-box']//button[@name='249']" position="attributes">-->
+<!--                    <attribute name="t-if">!record.is_occupied.raw_value</attribute>-->
+<!--                </xpath>-->
+
+                <!-- Hide Published option when occupied -->
+                <xpath expr="//t[@t-name='kanban-box']//field[@name='website_published']" position="attributes">
+                    <attribute name="t-if">!record.is_occupied.raw_value</attribute>
+                </xpath>
+
             </field>
         </record>
+
 
         <!-- Add search filter for Hired and Empty Employee state -->
         <record id="inherit_hr_job_search_view" model="ir.ui.view">
@@ -190,5 +189,3 @@
 
     </data>
 </odoo>
-
-

@@ -114,17 +114,20 @@
                     <group string="Employee Information" col="3">
 
                         <group>
+                            <field name="card_no"/>
                             <field name="father_names"/>
                             <field name="grand_father_names"/>
                             <field name="job_id"/>
                             <field name="department_id"/>
-                            <field name="category" groups="egp_hr.group_supreme_court_employee_officers"/>
-
+                            <field name="court_level"/>
+                            <field name="province_id"/>
                         </group>
                         <group>
+                            <field name="execution_type"/>
                             <field name="english_name"/>
                             <field name="english_father_name"/>
                             <field name="english_job_position"/>
+                            <field name="category" groups="egp_hr.group_supreme_court_employee_officers"/>
                             <field name="identification_no"/>
                             <field name="job_status"/>
                         </group>
