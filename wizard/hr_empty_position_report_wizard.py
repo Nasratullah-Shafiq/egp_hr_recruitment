@@ -36,7 +36,7 @@ class HrUnAllocatedSeatsWizardAbstract(models.AbstractModel):
             report_data.append({
                 'department': job.department_id.name,
                 'position_title': job.name,
-                'position_rank': job.position_rank,
+                'rank_id': job.rank_id.name,
                 'no_of_recruitment': job.no_of_recruitment,
                  'hired':job.applicant_hired,
                 'unallocated_count': unallocated_count,
