@@ -3,7 +3,7 @@
     'version': '1.0.1',
     'summary': 'MCIT-Afghanistan ERP HR module streamlines HR with Recruitment processes',
     'description': 'MCIT-Afghanistan HRMIS',
-    'sequence': -3,
+    'sequence': -500,
     'author': 'Nasratullah Shafiq',
     'website': 'https://mcit.gov.af/',
     'depends': ['hr', 'website', 'mail', 'portal', 'auth_signup', 'website_hr_recruitment', 'base', 'hr_recruitment',
@@ -57,7 +57,6 @@
         # Recruitment View files
         'views/egp_hr_recruitment_applicant_view.xml',
         'views/egp_hr_recruitment_create_employee_profile.xml',
-        'views/egp_hr_recruitment_employee_view.xml',
         'views/egp_hr_recruitment_existing_fields.xml',
         'views/egp_hr_recruitment_hr_applicant_list_view.xml',
         'views/hired_position_view.xml',

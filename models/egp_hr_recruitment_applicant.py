@@ -41,8 +41,7 @@ class HrApplicant(models.Model):
     district_id = fields.Many2one(
         "employee.district", string='District', ondelete='restrict', tracking=True,
     )
-    # village = fields.Many2one('employee.village', string='Village', ondelete='restrict',)
-    village_id = fields.Many2one(
+    permanent_village_id = fields.Many2one(
         'employee.village',
         string='Village',
         ondelete='restrict',
@@ -55,7 +54,6 @@ class HrApplicant(models.Model):
     current_district_id = fields.Many2one(
         "employee.district", string='District', ondelete='restrict', tracking=True,
     )
-    # current_village = fields.Many2one('employee.village', string='Village', ondelete='restrict', )
     current_village_id = fields.Many2one(
         'employee.village',
         string='Village',
@@ -76,22 +74,9 @@ class HrApplicant(models.Model):
         ('male', 'Male'),
         ('female', 'Female'),
     ], default="male", tracking=True)
+    language_id = fields.Many2one('employee.language.master', string='Language', tracking=True)
 
-    LANGUAGES = [
-        ('en_US', 'English'),
-        ('ps', 'Pashto'),
-        ('prs', 'Dari'),
-        ('uz', 'Uzbeki'),
-        ('to', 'Torkmani'),
-        ('pas', 'Pashayee'),
-        ('sh', 'Shaghni'),
-        ('ba', 'Balochi'),
-        ('arabic', 'Arabic'),
-        ('other', 'Other'),
-    ]
 
-    native_language = fields.Selection(LANGUAGES, string='Native Language', default='ps')
-    other_language = fields.Char(string='Other Language')
     type_of_application = fields.Selection([
         ('online', 'Online'),
         ('offline', 'Offline')
@@ -118,9 +103,18 @@ class HrApplicant(models.Model):
     salary_expected = fields.Float("Expected Salary", group_operator="avg", help="Salary Expected by Applicant",
                                    tracking=True,
                                    groups="hr_recruitment.group_hr_recruitment_user,egp_hr_recruitment.group_recruitment_amir,egp_hr_recruitment.group_recruitment_expert")
+    # Job Applied for Information
     job_id = fields.Many2one('hr.job', "Applied Job")
     position_rank_id = fields.Many2one(related='job_id.rank_id', string='Position Rank', store=True,
         readonly=True
+    )
+
+    department_province = fields.Many2one(related='job_id.department_id.department_province',
+        string='Province', store=True, readonly=True,
+    )
+
+    department_district = fields.Many2one(related='job_id.department_id.department_district',
+        string='District', store=True, readonly=True,
     )
     position_type = fields.Selection(related='job_id.position_type', string='Position Type', store=True, readonly=True)
     position_code = fields.Char(related='job_id.code', string='Job Code', store=True)
@@ -306,6 +300,17 @@ class HrApplicant(models.Model):
         store=True
     )
 
+    @api.constrains('partner_phone')
+    def _check_partner_phone(self):
+        for record in self:
+            if record.partner_phone:
+                phone = record.partner_phone.strip()
+
+                if not re.fullmatch(r'[0-9]{1,13}', phone):
+                    raise ValidationError(
+                        _("Phone number must contain only digits and cannot exceed 13 numbers.")
+                    )
+
     @api.onchange('identification_no')
     def _onchange_identification_no(self):
         for record in self:
@@ -405,21 +410,89 @@ class HrApplicant(models.Model):
 
     age_display = fields.Char(string='Age', compute='_compute_age_display', store=False)
 
+    age_display = fields.Char(
+        string='Age',
+        compute='_compute_age_display',
+        store=False
+    )
+
+    @api.depends('date_of_birth')
     def _compute_age_display(self):
+        today = datetime.now().date()
+
         for record in self:
             if record.date_of_birth:
-                today = datetime.now().date()
                 age = today.year - record.date_of_birth.year
-                if today.month < record.date_of_birth.month or (
-                        today.month == record.date_of_birth.month and today.day < record.date_of_birth.day):
+
+                if (
+                        today.month < record.date_of_birth.month
+                        or (
+                        today.month == record.date_of_birth.month
+                        and today.day < record.date_of_birth.day
+                )
+                ):
                     age -= 1
-                record.age_display = f"{age} year{'s' if age != 1 else ''}"
+
+                record.age_display = (
+                    f"{age} year{'s' if age != 1 else ''}"
+                )
             else:
-                record.age_display = ""
+                record.age_display = False
+
+    # ---------------------------------------------------------
+    # IMMEDIATE VALIDATION WHEN SELECTING DATE OF BIRTH
+    # ---------------------------------------------------------
 
     @api.onchange('date_of_birth')
     def _onchange_date_of_birth(self):
-        self._compute_age_display()
+        if self.date_of_birth:
+            today = datetime.now().date()
+
+            age = today.year - self.date_of_birth.year
+
+            if (
+                    today.month < self.date_of_birth.month
+                    or (
+                    today.month == self.date_of_birth.month
+                    and today.day < self.date_of_birth.day
+            )
+            ):
+                age -= 1
+
+            if age < 18:
+                raise ValidationError(_(
+                    "Invalid Date of Birth!\n\n"
+                    "The employee must be at least 18 years old.\n"
+                    "The calculated age is %s years."
+                ) % age)
+
+    # ---------------------------------------------------------
+    # SERVER-SIDE VALIDATION BEFORE SAVING
+    # ---------------------------------------------------------
+
+    @api.constrains('date_of_birth')
+    def _check_minimum_age(self):
+        today = datetime.now().date()
+
+        for record in self:
+            if record.date_of_birth:
+                age = today.year - record.date_of_birth.year
+
+                if (
+                        today.month < record.date_of_birth.month
+                        or (
+                        today.month == record.date_of_birth.month
+                        and today.day < record.date_of_birth.day
+                )
+                ):
+                    age -= 1
+
+                if age < 18:
+                    raise ValidationError(_(
+                        "Invalid Date of Birth!\n\n"
+                        "The employee must be at least 18 years old.\n"
+                        "The calculated age is %s years."
+                    ) % age)
 
     def action_send_stage_notification(self):
         for rec in self:
@@ -632,16 +705,13 @@ class HrApplicant(models.Model):
             'name': self.partner_name or self.name,
             'father_name': self.father_name or False,
             'grand_father_name': self.grand_father_name or False,
-
             # Transfer DOB, not age
             'emp_date_of_birth': self.date_of_birth or False,
-
             'emp_gender': self.gender or False,
             'identification_no': self.identification_no or False,
-
             'work_email': self.email_from or False,
-            'private_phone': self.partner_phone or False,
-
+            'mobile_phone': self.partner_phone or False,
+            'language_id': self.language_id.id if self.language_id else False,
             'recruitment_date': self.recruitment_date or False,
 
             # P2 Information
@@ -664,6 +734,9 @@ class HrApplicant(models.Model):
             'work_location_id': self.work_location_id.id if self.work_location_id else False,
             'department_id': self.job_department_id.id if self.job_department_id else False,
             'court_level': self.court_level or False,
+            # Department Location Information
+            'job_province': self.department_province.id if self.department_province else False,
+            'job_district': self.department_district.id if self.department_district else False,
         })
 
         # =====================================================
@@ -672,10 +745,11 @@ class HrApplicant(models.Model):
 
         employee_vals.update({
             'country_id': self.country_id.id or False,
-            'permanent_province': self.province_id.id or False,
-            'permanent_district': self.district_id.id or False,
-            'permanent_village': self.village or False,
+            'permanent_province_id': self.province_id.id or False,
+            'permanent_district_id': self.district_id.id or False,
+            'permanent_village_id': self.permanent_village_id.id or False,
             'permanent_street': self.permanent_streets or False,
+            'permanent_home_number': self.permanent_home_number or False,
         })
 
         # =====================================================
@@ -683,11 +757,11 @@ class HrApplicant(models.Model):
         # =====================================================
 
         employee_vals.update({
-            'current_province': self.current_province_id.id or False,
-            'current_district': self.current_district_id.id or False,
-            'current_village': self.current_village or False,
+            'current_province_id': self.current_province_id.id or False,
+            'current_district_id': self.current_district_id.id or False,
+            'current_village_id': self.current_village_id.id or False,
             'private_streets': self.current_streets or False,
-            'home_number': self.current_home_number or False,
+            'current_home_number': self.current_home_number or False,
         })
 
         # =====================================================
@@ -719,15 +793,12 @@ class HrApplicant(models.Model):
                 'society_id': self.education_society_id.id or False,
                 'faculty_id': self.education_faculty_id.id or False,
                 'major_id': self.education_major_id.id or False,
-
                 'education_duration': self.education_duration or 'continued',
                 'education_type': education_type,
                 'in_service': self.education_in_service or 'no',
-
                 'education_start_date': self.education_start_date or False,
                 'education_end_date': self.education_end_date or False,
                 'batch_no': self.education_batch_no or False,
-
                 # Education attachments
                 'attachments': [
                     Command.set(self.education_attachment_ids.ids)
@@ -791,16 +862,12 @@ class HrApplicant(models.Model):
                 'organization_id': self.organization_id.id or False,
                 'position_title': self.job_position or False,
                 'department': experience_department_id or False,
-
                 'grade_id': self.grade_id.id or False,
                 'step_id': self.step_id.id or False,
-
                 'experience_type': experience_type,
                 'organization_type': self.organization_type or False,
-
                 'job_start_date': self.job_start_date or False,
                 'job_end_date': self.job_end_date or False,
-
                 'country_id': self.country_id.id or False,
                 'province_id': self.province_id.id or False,
                 'status_id': self.status_id.id if self.status_id else False,
@@ -833,11 +900,6 @@ class HrApplicant(models.Model):
         for rec in self:
             return rec.province.name if rec.province else ""
 
-    def get_native_language_display(self):
-        for rec in self:
-            if rec.native_language:
-                return dict(self._fields['native_language'].selection).get(rec.native_language)
-        return ""
 
     @api.depends('committee_members')
     def _compute_committee_member_positions(self):
